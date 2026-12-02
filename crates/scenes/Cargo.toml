@@ -9,3 +9,12 @@ workspace = true
 
 [dependencies]
 bevy = { version = "0.20", default-features = false, features = ["std", "async_executor", "multi_threaded", "bevy_log", "bevy_asset", "bevy_window", "bevy_winit", "bevy_render", "bevy_core_pipeline", "bevy_pbr", "bevy_mesh", "bevy_camera", "bevy_light", "bevy_color"] }
+
+[features]
+# Browser renderer. Bevy cannot have both in one build (webgpu overrides webgl2), so
+# `cargo xtask build-scenes` builds the scene once per feature.
+webgl2 = ["bevy/webgl2"]
+webgpu = ["bevy/webgpu"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"

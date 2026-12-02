@@ -14,4 +14,5 @@
 | ECS | Entity Component System, Bevy's model: entities are IDs, components are plain data on them, systems are functions that query components |
 | Plugin (Bevy) | A struct that adds systems and resources to an `App`; scenes are plugins (`CubeScenePlugin`) |
 | Value crate | The cube that stands for a Rust value in a scene (`scenes::ownership::ValueCrate`, `docs/05` §10) |
+| Renderer | The browser graphics API a scene module is built for: `webgpu` or `webgl2`; one module each |
 | Arm | A robot arm that stands for a variable and holds a value crate (`scenes::ownership::Arm`) |

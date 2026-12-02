@@ -13,18 +13,20 @@ rustacean-3d/
 ├── Dockerfile                 `app` image: cargo-chef, cargo-leptos, distroless (docs/16 §2)
 ├── .dockerignore              keeps docs, git and agent folders out of the image build
 ├── clippy.toml                lets tests use unwrap()/expect()
+├── .cargo/config.toml         `cargo xtask` alias
 ├── contracts/
 │   └── openapi.yaml           HTTP contract (authoritative, docs/10)
 ├── crates/
 │   ├── app/                   Leptos UI (library)
 │   ├── server/                Axum main (binary)
-│   └── scenes/                Bevy scenes (library + `cargo run -p scenes` viewer)
+│   ├── scenes/                Bevy scenes (library + `cargo run -p scenes` viewer + browser entry)
+│   └── xtask/                 `cargo xtask build-scenes`: scene WASM, wasm-opt, Brotli
 ├── docs/                      specs, ADRs, status
 ├── scripts/
 │   └── deploy-app.sh          build on Cloud Build, deploy, check caps and /healthz
 └── .agents/                   rules, skills, agents (anycrew)
 ```
-Crates `quiz`, `content`, `runner`, `stt` and `xtask` are added under `crates/` by the
+Crates `quiz`, `content`, `runner` and `stt` are added under `crates/` by the
 spec that first needs them (docs/05 §9).
 
 ## 2. Layers and allowed imports

@@ -25,7 +25,7 @@ Run. Then the spike, which is the biggest risk in the project.
 |---|---|---|---|
 | 7 | `scenes` crate with minimal Bevy features: native set in T001-08 (`std`, `async_executor`, `multi_threaded`, `bevy_log`, `bevy_asset`, `bevy_window`, `bevy_winit`, `bevy_render`, `bevy_core_pipeline`, `bevy_pbr`, `bevy_mesh`, `bevy_camera`, `bevy_light`, `bevy_color`); `webgl2`/`webgpu` added for the WASM build (T001-10), `bevy_text` when a scene needs labels | `crates/scenes/` | 1 |
 | 8 | Ownership move scene: two arms, one crate, Play button, tween | `crates/scenes/src/ownership.rs` | 7 |
-| 9 | Build to WASM with wasm-bindgen; wasm-opt -Oz; Brotli | `xtask` `build-scenes` | 8 |
+| 9 | Build to WASM with wasm-bindgen; wasm-opt -Oz; Brotli, once per renderer (`webgl2`, `webgpu` features on `scenes`; Bevy cannot combine them) with the size-first `wasm-release` profile | `crates/xtask/src/scenes.rs`, `crates/scenes/src/web.rs`, `.cargo/config.toml` (alias) | 8 |
 | 10 | Spike page mounts the canvas from Leptos | `crates/app/src/spike.rs` | 2, 9 |
 | 11 | Size check reports bytes and fails over budget | `xtask` `size-check` | 9 |
 **Done when:** AC-001-5 to AC-001-8 recorded.
@@ -51,6 +51,9 @@ Run. Then the spike, which is the biggest risk in the project.
 | tracing, tracing-subscriber (feature `env-filter`) | 0.1, 0.3 | Logs to stdout, level from `RUST_LOG` |
 | tower-http (feature `trace`) | 0.6 | One log line per request (`TraceLayer`) |
 | console_error_panic_hook | 0.1 | Readable Rust panics in the browser console (hydrate only) |
+| xtask: anyhow, brotli | 1, 9 | Errors in the task runner; Brotli compression in pure Rust |
+| xtask: wasm-bindgen-cli-support | `=0.2.130` (must equal the `wasm-bindgen` in `Cargo.lock`; bump both together) | JS glue for the scene module, no separate CLI to install |
+| xtask: wasm-opt | 0.133 (builds binaryen from C++, about 1.5 min the first time) | `-Oz` without installing binaryen |
 | Build tools in the image: cargo-chef, cargo-leptos | 0.1.78, 0.3.13 (pinned in `Dockerfile`) | Dependency caching; the Leptos build |
 | Base images: `rust:1.100.1-trixie`, `gcr.io/distroless/cc-debian13:nonroot` | pinned tags | Build stage; runtime with no shell, not root |
 

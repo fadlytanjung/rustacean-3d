@@ -26,6 +26,8 @@
   `rustacean-3d_bg.wasm` (404), then failed to hydrate.
 - `runner`: Rust toolchain image (stable, no network at run time).
 - `stt`: Rust binary plus whisper base model, distroless.
+- Scenes: `cargo xtask build-scenes` writes `target/scenes/<webgl2|webgpu>/` (`scenes.js`,
+  `scenes_bg.wasm`, `scenes_bg.wasm.br`), one module per renderer (T001-10).
 - Content: `cargo xtask build-content` writes hashed assets and uploads with `gcloud storage rsync`.
 
 ## 3. Pipeline

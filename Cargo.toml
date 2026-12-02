@@ -18,3 +18,17 @@ site-addr = "127.0.0.1:3000"
 # docs/13 §4: no unwrap() or expect() outside tests and main start-up.
 unwrap_used = "warn"
 expect_used = "warn"
+
+# Size-first profile for the scene WebAssembly (NFR-001: 8 MB budget). Used by `cargo xtask build-scenes`.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+# xtask runs wasm-opt and Brotli on large files: optimise them even in dev builds.
+[profile.dev.package.wasm-opt-sys]
+opt-level = 3
+[profile.dev.package.brotli]
+opt-level = 3

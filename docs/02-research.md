@@ -38,8 +38,18 @@
 | rea: reverse-engineering MCP for binaries, apps, websites; not needed here | https://github.com/morluto/rea | 2026-12-02 | verified |
 
 ## Spikes
+### Bevy ownership scene size (spec 001, T001-10), measured 2026-12-03
+`cargo xtask build-scenes` on the builder's Mac (Apple M4), Bevy 0.20.1 with the minimal feature set,
+profile `wasm-release` (`opt-level = "z"`, fat LTO, 1 codegen unit, `panic = "abort"`), wasm-bindgen
+0.2.130, wasm-opt 0.133 `-Oz`, Brotli quality 11 window 24. Budget: 8 MB compressed (NFR-001).
+
+| Renderer | cargo `.wasm` | after wasm-opt `-Oz` | after Brotli | JS glue (raw) |
+|---|---|---|---|---|
+| WebGL2 | 34,026,691 B | 13,527,717 B | 2,802,037 B | 102,346 B |
+| WebGPU | 31,783,509 B | 11,943,772 B | 2,326,839 B | 109,462 B |
+
 | Question | Why it needs a prototype | Time box | Owner | Outcome |
 |---|---|---|---|---|
-| Can one Bevy ownership scene ship under 8 MB compressed and be interactive in under 3 s on a MacBook Air? | Bundle size depends on features used, wasm-opt and Brotli; only a build tells | 1 week | Fadly | Pending (spec 001) |
+| Can one Bevy ownership scene ship under 8 MB compressed and be interactive in under 3 s on a MacBook Air? | Bundle size depends on features used, wasm-opt and Brotli; only a build tells | 1 week | Fadly | Size: yes (below). Load time and fps: pending (T001-13) |
 | Is Kokoro narration quality good enough? | Subjective; needs 3 sample lessons | 2 days | Fadly | Pending (spec 002) |
 | whisper base model accuracy on Rust terms and cold start on Cloud Run | Depends on model size and CPU | 2 days | Fadly | Pending (M2) |

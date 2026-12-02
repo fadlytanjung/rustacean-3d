@@ -46,7 +46,11 @@
     fading); boundary and monotonic tests for `move_progress`. Native window runs with no warnings.
     Play is the Space key for now; the HTML Play button and the `s1`/`s2` labels come with the page (T001-12).
     Replaces the T001-08 cube scene: its one-crate check lives on in `scene_has_one_crate_and_two_arms`.
-- [ ] **T001-10** `cargo xtask build-scenes`: wasm-bindgen, wasm-opt -Oz, Brotli. (AC-001-6)
+- [x] **T001-10** `cargo xtask build-scenes`: wasm-bindgen, wasm-opt -Oz, Brotli. (AC-001-6)
+  - Evidence (2026-12-03): builds two modules, because Bevy's `webgpu` feature overrides `webgl2`. Brotli sizes:
+    WebGL2 2,802,037 B, WebGPU 2,326,839 B (table in `docs/02` §Spikes); both pipelines in 5 min 12 s on the
+    builder's Mac. Clippy is clean on the WASM build (`--target wasm32-unknown-unknown --features webgl2`).
+    The pass/fail check against 8 MB is T001-11.
 - [ ] **T001-11** **TDD** `cargo xtask size-check` fails over 8 MB: test `xtask::size::over_budget_fails`. (AC-001-6)
 - [ ] **T001-12** Spike page `/spike/ownership` mounts the canvas from Leptos. (AC-001-5)
 - [ ] **T001-13** Measure cold load and fps on the MacBook Air (WebGPU and WebGL2); record in `docs/02` §Spikes; update ADR-003. (AC-001-7, AC-001-8)
