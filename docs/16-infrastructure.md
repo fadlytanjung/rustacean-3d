@@ -41,8 +41,8 @@ GitHub Actions with Workload Identity Federation (no JSON keys):
 | `LEPTOS_ENV` | `DEV` or `PROD` | `DEV`; the container sets `PROD` | no |
 | `RUST_LOG` | Log filter (`tracing-subscriber` syntax) | `info` | no |
 | `REGION` | GCP region for every service, the registry and Firestore (deploy scripts only) | `asia-southeast1` | no |
-| `GCP_PROJECT` | Project id | — | no |
-| `FIRESTORE_DATABASE` | Database id | `(default)` | no |
+| `GCP_PROJECT` | Project id | `cloud-hack2skill` (shared, ADR-005 amendment) | no |
+| `FIRESTORE_DATABASE` | Database id | `rustacean-3d` (`(default)` belongs to another app in the shared project) | no |
 | `ASSETS_BASE_URL` | Public bucket URL | — | no |
 | `RUNNER_URL` | `runner` service URL | — | no |
 | `RUNNER_MODE` | `playground` or `own` | `playground` | no |
@@ -53,30 +53,45 @@ GitHub Actions with Workload Identity Federation (no JSON keys):
 | `RUNS_PER_DAY`, `VOICE_SECONDS_PER_DAY` | Per-user limits | 60, 300 | no |
 
 ## 5. Deploy
+Cloud Run service names carry a `rustacean-` prefix and every resource the label `app=rustacean-3d`,
+because the project is shared with other apps (ADR-005 amendment).
 ```bash
-gcloud run deploy app --image $REGION-docker.pkg.dev/$GCP_PROJECT/rustacean/app:$SHA \
-  --region $REGION --min-instances 0 --max-instances 3 --concurrency 80 \
+gcloud run deploy rustacean-app --image $REGION-docker.pkg.dev/$GCP_PROJECT/rustacean/app:$SHA \
+  --region $REGION --labels app=rustacean-3d --min-instances 0 --max-instances 3 --concurrency 80 \
   --cpu 1 --memory 512Mi --set-secrets GITHUB_CLIENT_SECRET=github-client-secret:latest,COOKIE_KEY=cookie-key:latest
-gcloud run deploy runner --image .../runner:$SHA --region $REGION --no-allow-unauthenticated \
+gcloud run deploy rustacean-runner --image .../runner:$SHA --region $REGION --labels app=rustacean-3d --no-allow-unauthenticated \
   --min-instances 0 --max-instances 2 --concurrency 2 --cpu 2 --memory 2Gi \
   --network $VPC --subnet $SUBNET --vpc-egress all-traffic   # VPC has no NAT: no egress
-gcloud run deploy stt --image .../stt:$SHA --region $REGION --no-allow-unauthenticated \
+gcloud run deploy rustacean-stt --image .../stt:$SHA --region $REGION --labels app=rustacean-3d --no-allow-unauthenticated \
   --min-instances 0 --max-instances 1 --concurrency 2 --cpu 2 --memory 2Gi
 ```
 
 ## 6. Roll back
-`gcloud run services update-traffic app --to-revisions <previous>=100`. Content assets are
+`gcloud run services update-traffic rustacean-app --to-revisions <previous>=100`. Content assets are
 immutable and hashed, so old revisions keep working.
 
 ## 7. Cost guardrails
 1. Max-instance caps (above) are the hard compute limit; over the cap, Cloud Run returns 429.
 2. Per-user and per-IP limits in `server` (`docs/05` §6).
-3. Budget alerts at USD 10 and 20 a month.
+3. Budget alerts at USD 10 and 20 a month, filtered on the label `app=rustacean-3d` because the
+   project is shared (spec 009). Not set up yet.
 4. At USD 30, the budget's Pub/Sub topic triggers a small function that sets `runner` and `stt`
    ingress to `internal`. Lessons and quizzes keep working.
 5. Estimated monthly cost at 1,000 users: about USD 5 to 15 (see the SDD cost table).
 
-## 8. Runbook
+## 8. Setup record
+What exists in GCP, created by hand (T001-06). Read-only checks first, 2026-12-03.
+
+| Item | Value | How |
+|---|---|---|
+| Project | `cloud-hack2skill`, existing and shared with other apps; billing enabled | Builder's choice |
+| APIs | `run`, `artifactregistry`, `cloudbuild`, `billingbudgets`, `firestore`, `storage`, `secretmanager` | Already enabled |
+| Artifact Registry | `asia-southeast1-docker.pkg.dev/cloud-hack2skill/rustacean`, label `app=rustacean-3d` | `gcloud artifacts repositories create rustacean --repository-format=docker --location=asia-southeast1 --labels=app=rustacean-3d` |
+| Image cleanup | Keep the 5 most recent versions, delete the rest (not a dry run) | `gcloud artifacts repositories set-cleanup-policies rustacean --policy=… --no-dry-run` |
+| Name checks | No Cloud Run service or repo named `app`, `rustacean*` existed; Firestore `(default)` is in use by another app | `gcloud run services list`, `gcloud firestore databases list` |
+| Budget | Not created; label-filtered budget is spec 009 | — |
+
+## 9. Runbook
 | Symptom | Check | Action |
 |---|---|---|
 | 429s on `app` | Cloud Run instance count at max | Expected under load; raise max only after a cost check |
