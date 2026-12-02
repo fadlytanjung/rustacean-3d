@@ -29,7 +29,14 @@
 - [x] **T001-06** Create the GCP project, Artifact Registry repo, and enable Cloud Run. Manual, recorded in `docs/16` §8. (AC-001-3)
   - Deviation (2026-12-03): builder chose the existing shared project `cloud-hack2skill` instead of a new one
     (ADR-005 amendment). APIs were already enabled; created the `rustacean` registry repo with a keep-5 cleanup rule.
-- [ ] **T001-07** `scripts/deploy-app.sh` with min 0, max 3, concurrency 80, 1 vCPU, 512 MiB; deploy and check. (AC-001-3, AC-001-4)
+- [x] **T001-07** `scripts/deploy-app.sh` with min 0, max 3, concurrency 80, 1 vCPU, 512 MiB; deploy and check. (AC-001-3, AC-001-4)
+  - Evidence (2026-12-03): first deploy (image `app:63d8412`, Cloud Build 37 min 40 s) found two faults:
+    `/healthz` is reserved by Cloud Run (renamed `/health`, spec change log) and the service-level max was
+    Cloud Run's default 20 (now `--max 3` next to `--max-instances 3`). Redeploy of `app:2f2ae9a` (Cloud Build
+    37 min 53 s on e2-standard-2): `scripts/check-app.sh` passed all checks, service and revision min 0 / max 3,
+    concurrency 80, cpu 1, 512Mi, label `app=rustacean-3d`, `GET /health` = `ok`, `/` renders the app.
+    URL https://rustacean-app-110491117045.asia-southeast1.run.app. The 0.09 s first request followed the
+    deploy, so it was not a cold start; a cold-start latency is recorded with T001-13 (spec edge cases).
 
 ## Slice 3 — Bevy spike
 

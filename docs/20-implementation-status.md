@@ -5,7 +5,7 @@
 > named) → **Deployed** · **Partial** (built without a test that would catch a regression) ·
 > **Cut** (deliberately dropped, with reason).
 
-_Last updated: 2026-12-03 — T001-11 size check._
+_Last updated: 2026-12-03 — T001-07 deploy checked._
 
 ## Components
 
@@ -13,7 +13,7 @@ _Last updated: 2026-12-03 — T001-11 size check._
 |---|---|---|---|
 | Repository, docs skeleton, agent guide | — | Built | `anycrew init`, preset `rust-leptos-bevy` |
 | Docs: constitution, 01–05, 09, 16, 19, ADR-001 to 010 | — | Built | From the SDD review doc, 2026-12-02 |
-| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | In progress | Slice 1 done (T001-01 to T001-04): AC-001-1 by `server::tests::root_serves_rendered_app_with_hydration_script`, `app::tests::app_renders_title_and_counter_at_zero` and a recorded browser check; AC-001-2 by `server::tests::health_ok`. Request logs built. T001-05: `Dockerfile` builds and runs locally (arm64, 64.1 MB). T001-06: registry repo in shared project `cloud-hack2skill` (docs/16 §8); first deploy (T001-07) running. T001-08/09: `scenes` crate runs the ownership move scene natively, Space to play (`scenes::ownership::tests`, AC-001-5 scene part). T001-10: `cargo xtask build-scenes` builds WebGL2 and WebGPU modules, 2.80 MB and 2.33 MB with Brotli (docs/02 §Spikes). T001-11: `cargo xtask size-check` fails at or over 8,000,000 B (`xtask` `size::tests`, AC-001-6). |
+| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | In progress | Slice 1 done (T001-01 to T001-04): AC-001-1 by `server::tests::root_serves_rendered_app_with_hydration_script`, `app::tests::app_renders_title_and_counter_at_zero` and a recorded browser check; AC-001-2 by `server::tests::health_ok`. Request logs built. T001-05: `Dockerfile` builds and runs locally (arm64, 64.1 MB). T001-06: registry repo in shared project `cloud-hack2skill` (docs/16 §8). T001-07: hello page Deployed on Cloud Run `rustacean-app` (`asia-southeast1`), caps and `/health` checked by `scripts/check-app.sh` (AC-001-3, AC-001-4). T001-08/09: `scenes` crate runs the ownership move scene natively, Space to play (`scenes::ownership::tests`, AC-001-5 scene part). T001-10: `cargo xtask build-scenes` builds WebGL2 and WebGPU modules, 2.80 MB and 2.33 MB with Brotli (docs/02 §Spikes). T001-11: `cargo xtask size-check` fails at or over 8,000,000 B (`xtask` `size::tests`, AC-001-6). |
 | Content pipeline, lesson player, auth, quiz + progress, guardrails | 002–004, 006, 009 | Not specified | M1 |
 
 ## Gaps

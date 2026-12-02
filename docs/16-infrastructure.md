@@ -97,6 +97,7 @@ What exists in GCP, created by hand (T001-06). Read-only checks first, 2026-12-0
 | Image cleanup | Keep the 5 most recent versions, delete the rest (not a dry run) | `gcloud artifacts repositories set-cleanup-policies rustacean --policy=… --no-dry-run` |
 | Name checks | No Cloud Run service or repo named `app`, `rustacean*` existed; Firestore `(default)` is in use by another app | `gcloud run services list`, `gcloud firestore databases list` |
 | Budget | Not created; label-filtered budget is spec 009 | — |
+| Cloud Run service | `rustacean-app`, `asia-southeast1`, public, label `app=rustacean-3d`; caps as §5 at service and revision level | `scripts/deploy-app.sh` (T001-07, 2026-12-03); `scripts/check-app.sh` reads it back |
 
 ## 9. Runbook
 | Symptom | Check | Action |
