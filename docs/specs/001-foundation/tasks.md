@@ -9,7 +9,7 @@
 - [x] **T001-02** **TDD** `GET /healthz` returns 200 `ok`: test `server::tests::healthz_ok`, then the route in `crates/server/src/main.rs`. (AC-001-2)
 - [x] **T001-03** **By hand** `App` component with a counter signal in `crates/app/src/lib.rs`. (AC-001-1)
   - Deviation (2026-12-02): written by the agent at the builder's request, as T001-01. Render test `app::tests::app_renders_title_and_counter_at_zero` covers the server-rendered text; the click is checked in the browser in T001-04.
-- [ ] **T001-04** Wire Leptos SSR into Axum with cargo-leptos metadata; verify hydration in the browser. (AC-001-1)
+- [ ] **T001-04** Wire Leptos SSR into Axum with cargo-leptos metadata; log each request with `tracing` (method, path, status, latency; never the query string); verify hydration in the browser. (AC-001-1)
 
 ## Slice 2 — Cloud Run
 

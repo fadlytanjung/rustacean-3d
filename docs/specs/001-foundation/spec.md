@@ -45,3 +45,4 @@ away or moved into `scenes` by spec 003.
 | Date | Change | Why |
 |---|---|---|
 | 2026-12-02 | First draft from the SDD | Start docs-first |
+| 2026-12-02 | T001-04 also adds request logs with `tracing` | The first deploy (T001-07) should not run without request logs; builder's decision |

@@ -23,6 +23,4 @@ _Last updated: 2026-12-02 — T001-03 App component._
 - No automated layer check: imports are only checked in review (docs/13 §2).
 - Coverage floors in docs/15 are not enforced: no coverage tool in the check command yet.
 - No contract test: nothing checks the routes against `contracts/openapi.yaml`.
-- Open question: plan 001 lists `tracing`, but no 001 task uses it. Decide whether T001-04 adds
-  request logs before the first deploy (T001-07).
 - Region and product name are open (`01` §9).
