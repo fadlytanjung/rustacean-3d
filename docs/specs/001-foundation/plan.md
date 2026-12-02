@@ -1,0 +1,63 @@
+# Plan 001 — Foundation and Bevy spike
+
+## Approach
+Thinnest vertical slice first: a page that renders on the server, hydrates, and is live on Cloud
+Run. Then the spike, which is the biggest risk in the project.
+
+## Slice 1 — Workspace and hello page (proves: toolchain and Leptos SSR work)
+| # | Change | File(s) | Depends on |
+|---|---|---|---|
+| 1 | Cargo workspace, edition 2024, shared lints | `Cargo.toml`, `rust-toolchain.toml`, `.cargo/config.toml` | — |
+| 2 | `app` crate: `App` component with a counter | `crates/app/src/lib.rs` | 1 |
+| 3 | `server` crate: Axum main, Leptos routes, `/healthz` | `crates/server/src/main.rs` | 2 |
+| 4 | cargo-leptos metadata | `Cargo.toml` `[[workspace.metadata.leptos]]` | 2, 3 |
+**Done when:** AC-001-1 and AC-001-2 pass locally.
+
+## Slice 2 — Cloud Run (proves: deploy path and caps)
+| # | Change | File(s) | Depends on |
+|---|---|---|---|
+| 5 | Multi-stage Dockerfile with cargo-chef, distroless runtime | `Dockerfile` | slice 1 |
+| 6 | Deploy script with caps from `docs/16` §5 | `scripts/deploy-app.sh` | 5 |
+**Done when:** AC-001-3 and AC-001-4 pass.
+
+## Slice 3 — Bevy spike (proves: ADR-003)
+| # | Change | File(s) | Depends on |
+|---|---|---|---|
+| 7 | `scenes` crate with minimal Bevy features (`bevy_render`, `bevy_pbr`, `bevy_text`, `webgl2`, `webgpu`) | `crates/scenes/` | 1 |
+| 8 | Ownership move scene: two arms, one crate, Play button, tween | `crates/scenes/src/ownership.rs` | 7 |
+| 9 | Build to WASM with wasm-bindgen; wasm-opt -Oz; Brotli | `xtask` `build-scenes` | 8 |
+| 10 | Spike page mounts the canvas from Leptos | `crates/app/src/spike.rs` | 2, 9 |
+| 11 | Size check reports bytes and fails over budget | `xtask` `size-check` | 9 |
+**Done when:** AC-001-5 to AC-001-8 recorded.
+
+## Slice 4 — CI (proves: gates)
+| # | Change | File(s) | Depends on |
+|---|---|---|---|
+| 12 | GitHub Actions: fmt, clippy, nextest, size check | `.github/workflows/ci.yml` | slices 1, 3 |
+**Done when:** AC-001-9 passes on a pull request.
+
+## Contract and data changes
+- None (no API beyond `/healthz`; no data).
+
+## Dependencies
+| Package | Version | Why |
+|---|---|---|
+| leptos, leptos_axum, leptos_router | 0.8 | UI and SSR (ADR-002) |
+| axum | 0.8 | HTTP server |
+| tokio | 1 | Async runtime |
+| bevy | 0.20 (minimal features) | Spike (ADR-003) |
+| wasm-bindgen | latest | WASM glue |
+| tracing, tracing-subscriber | latest | Logs |
+
+## Constitution check
+| Principle | ✔ / conflict and how resolved |
+|---|---|
+| P1 | ✔ every task traces to an AC |
+| P6 | ✔ Cloud Run only, one environment |
+| P9 | ✔ caps in the deploy script |
+| P10 | ✔ first Rust tasks are By hand |
+| P11 | ✔ no JS yet |
+
+## Risks and open questions
+- Region: asia-southeast1 or asia-southeast2 (needed by task T001-07).
+- Bevy minimal feature set may need tuning to hit the size budget.

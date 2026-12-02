@@ -1,0 +1,67 @@
+# 16 — Infrastructure & deployment
+
+## 1. Environments
+| Environment | Purpose | Differences |
+|---|---|---|
+| Local | Development (`cargo leptos watch`) | Firestore emulator; Playground or local runner; fake STT |
+| Production (GCP, one project) | The only deployed environment | Previews are tagged revisions with no traffic |
+
+## 2. Build
+- `app`: `cargo leptos build --release` in a multi-stage Dockerfile with cargo-chef caching;
+  final image distroless.
+- `runner`: Rust toolchain image (stable, no network at run time).
+- `stt`: Rust binary plus whisper base model, distroless.
+- Content: `cargo xtask build-content` writes hashed assets and uploads with `gcloud storage rsync`.
+
+## 3. Pipeline
+GitHub Actions with Workload Identity Federation (no JSON keys):
+1. `cargo fmt --check`, `clippy -D warnings`, `nextest`, WASM size check.
+2. `xtask build-content --check` (rustc claims).
+3. Build and push images to Artifact Registry (keep last 5).
+4. Pull request: deploy tagged revision `--tag pr-N --no-traffic`.
+5. `main`: deploy and shift 100% traffic after a smoke check.
+
+## 4. Configuration
+| Variable | Purpose | Default | Secret? |
+|---|---|---|---|
+| `GCP_PROJECT` | Project id | — | no |
+| `FIRESTORE_DATABASE` | Database id | `(default)` | no |
+| `ASSETS_BASE_URL` | Public bucket URL | — | no |
+| `RUNNER_URL` | `runner` service URL | — | no |
+| `RUNNER_MODE` | `playground` or `own` | `playground` | no |
+| `STT_URL` | `stt` service URL | — | no |
+| `GITHUB_CLIENT_ID` | OAuth app id | — | no |
+| `GITHUB_CLIENT_SECRET` | OAuth app secret | — | yes (Secret Manager) |
+| `COOKIE_KEY` | 64-byte key for encrypted cookies | — | yes (Secret Manager) |
+| `RUNS_PER_DAY`, `VOICE_SECONDS_PER_DAY` | Per-user limits | 60, 300 | no |
+
+## 5. Deploy
+```bash
+gcloud run deploy app --image $REGION-docker.pkg.dev/$GCP_PROJECT/rustacean/app:$SHA \
+  --region $REGION --min-instances 0 --max-instances 3 --concurrency 80 \
+  --cpu 1 --memory 512Mi --set-secrets GITHUB_CLIENT_SECRET=github-client-secret:latest,COOKIE_KEY=cookie-key:latest
+gcloud run deploy runner --image .../runner:$SHA --region $REGION --no-allow-unauthenticated \
+  --min-instances 0 --max-instances 2 --concurrency 2 --cpu 2 --memory 2Gi \
+  --network $VPC --subnet $SUBNET --vpc-egress all-traffic   # VPC has no NAT: no egress
+gcloud run deploy stt --image .../stt:$SHA --region $REGION --no-allow-unauthenticated \
+  --min-instances 0 --max-instances 1 --concurrency 2 --cpu 2 --memory 2Gi
+```
+
+## 6. Roll back
+`gcloud run services update-traffic app --to-revisions <previous>=100`. Content assets are
+immutable and hashed, so old revisions keep working.
+
+## 7. Cost guardrails
+1. Max-instance caps (above) are the hard compute limit; over the cap, Cloud Run returns 429.
+2. Per-user and per-IP limits in `server` (`docs/05` §6).
+3. Budget alerts at USD 10 and 20 a month.
+4. At USD 30, the budget's Pub/Sub topic triggers a small function that sets `runner` and `stt`
+   ingress to `internal`. Lessons and quizzes keep working.
+5. Estimated monthly cost at 1,000 users: about USD 5 to 15 (see the SDD cost table).
+
+## 8. Runbook
+| Symptom | Check | Action |
+|---|---|---|
+| 429s on `app` | Cloud Run instance count at max | Expected under load; raise max only after a cost check |
+| Code runs fail with "runner paused" | Budget cutoff fired | Review billing; set `runner` ingress back to `all` |
+| Firestore cost rising | Firestore usage dashboard | Check per-user limits; look for a retry loop |

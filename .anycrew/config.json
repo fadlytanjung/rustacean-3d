@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fadlytanjung/anycrew/main/schemas/config.schema.json",
+  "version": 1,
+  "anycrew": "0.3.0",
+  "project": "rustacean-3d",
+  "purpose": "Interactive 3D web platform for learning the Rust Book, built in Rust",
+  "preset": "rust-leptos-bevy",
+  "tools": [
+    "claude"
+  ],
+  "commands": {
+    "setup": "rustup target add wasm32-unknown-unknown && cargo install --locked cargo-leptos cargo-nextest",
+    "dev": "cargo leptos watch",
+    "check": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo nextest run --workspace",
+    "test": "cargo nextest run --workspace",
+    "lint": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings"
+  },
+  "models": {},
+  "agents": {
+    "exclude": []
+  },
+  "skills": {
+    "exclude": []
+  },
+  "hooks": {
+    "lint_after_edit": true
+  },
+  "architecture": {
+    "style": "modular-monolith",
+    "patterns": []
+  }
+}
