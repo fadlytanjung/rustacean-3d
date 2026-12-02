@@ -11,7 +11,8 @@
   final image distroless.
   - Stages: `chef` (toolchain from `rust-toolchain.toml`, cargo-chef, cargo-leptos), `planner`
     (dependency recipe), `builder` (dependencies cooked for the server and for WebAssembly, then
-    `cargo leptos build --release`), runtime `gcr.io/distroless/cc-debian13:nonroot` with the
+    `cargo xtask build-scenes`, `cargo xtask size-check` (an over-budget scene fails the image build),
+    and `cargo leptos build --release`), runtime `gcr.io/distroless/cc-debian13:nonroot` with the
     `server` binary and `site/`, running as a non-root user with no shell.
   - Debian 13 for both build and runtime: the prebuilt `wasm-bindgen` that cargo-leptos downloads
     needs glibc 2.38 or newer, and Debian 12 has 2.36 (found in T001-05).
@@ -29,7 +30,8 @@
 - Scenes: `cargo xtask build-scenes` writes `public/scenes/<webgl2|webgpu>/` (`scenes.js`,
   `scenes_bg.wasm`, `scenes_bg.wasm.br`; git-ignored), one module per renderer (T001-10). cargo-leptos
   copies `public/` to the site root, so run `build-scenes` before `cargo leptos watch` to see
-  `/spike/ownership` (T001-12). The image does not hold them yet (T001-13 decides how they deploy).
+  `/spike/ownership` (T001-12). The image builds its own (T001-13, builder's choice); `.dockerignore`
+  keeps local ones out so the image never ships modules built on the Mac.
 - Content: `cargo xtask build-content` writes hashed assets and uploads with `gcloud storage rsync`.
 
 ## 3. Pipeline

@@ -36,7 +36,7 @@ One-line JS bindings (constitution P11):
 
 Scene modules during the spike (spec 001): `cargo xtask build-scenes` writes them to
 `public/scenes/<webgpu|webgl2>/` (ignored by git), cargo-leptos copies `public/` to the site root,
-and the `app` service serves them with Brotli. They move to the Cloud Storage bucket with the content
+and the `app` service serves them with Brotli. The `app` image builds them itself (T001-13). They move to the Cloud Storage bucket with the content
 pipeline (spec 003).
 
 ## 3. Critical flows

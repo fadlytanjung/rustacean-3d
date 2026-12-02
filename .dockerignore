@@ -12,3 +12,4 @@ target
 docs
 contracts
 *.md
+public/scenes

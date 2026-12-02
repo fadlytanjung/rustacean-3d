@@ -28,6 +28,9 @@ RUN cargo chef cook --release -p server --recipe-path recipe.json
 RUN cargo chef cook --release -p app --target wasm32-unknown-unknown --target-dir target/front \
     --no-default-features --features hydrate --recipe-path recipe.json
 COPY . .
+# Scene modules first: cargo-leptos copies public/ (with public/scenes/) into the site. The size
+# check fails the image build if a module is not under 8 MB (AC-001-6).
+RUN cargo xtask build-scenes && cargo xtask size-check
 # Always build server and bundle together with cargo-leptos (docs/16 §2).
 RUN cargo leptos build --release
 

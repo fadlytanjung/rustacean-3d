@@ -28,6 +28,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | 9 | Build to WASM with wasm-bindgen; wasm-opt -Oz; Brotli, once per renderer (`webgl2`, `webgpu` features on `scenes`; Bevy cannot combine them) with the size-first `wasm-release` profile | `crates/xtask/src/scenes.rs`, `crates/scenes/src/web.rs`, `.cargo/config.toml` (alias) | 8 |
 | 10 | Spike page mounts the canvas from Leptos: router with `/` and `/spike/ownership`; after hydration, Rust picks the renderer, imports the scene module through the one-line `import_module` binding (constitution P11, amended) and wires Play to the module's exported `play()` | `crates/app/src/lib.rs`, `crates/app/src/spike.rs`, `crates/scenes/src/web.rs`, `public/scenes/` (generated) | 2, 9 |
 | 11 | Size check reports bytes and fails over budget | `xtask` `size-check` | 9 |
+| 12 | Image builds the scene modules (`build-scenes`, then `size-check`, before `cargo leptos build`) so the deployed spike page can be measured; `check-app.sh` checks both modules are served (builder's choice, 2026-12-03) | `Dockerfile`, `.dockerignore`, `scripts/check-app.sh` | 10, 11 |
 **Done when:** AC-001-5 to AC-001-8 recorded.
 
 ## Slice 4 — CI (proves: gates)
@@ -66,7 +67,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | P6 | ✔ Cloud Run only, one environment |
 | P9 | ✔ caps in the deploy script |
 | P10 | ✔ first Rust tasks are By hand |
-| P11 | ✔ no JS yet |
+| P11 | Conflict in T001-12 (loading a scene module needs `import()`); resolved by the builder's amendment: one-line wasm-bindgen bindings, listed in docs/05 §2 |
 
 ## Risks and open questions
 - ~~Region~~ Decided 2026-12-02: `asia-southeast1` (docs/05 §7).

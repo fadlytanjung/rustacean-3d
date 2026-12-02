@@ -46,4 +46,9 @@ else
   echo "FAIL GET / does not render the app" >&2
   exit 1
 fi
+for renderer in webgpu webgl2; do
+  served="$(curl -fsS -o /dev/null -H 'Accept-Encoding: br' -w '%{content_type} %header{content-encoding}' \
+    "$URL/scenes/$renderer/scenes_bg.wasm")"
+  expect "scene module $renderer (AC-001-5)" "$served" "application/wasm br"
+done
 echo "==> $URL"
