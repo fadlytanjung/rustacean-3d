@@ -6,7 +6,7 @@
 //! 3. wasm-opt `-Oz` shrinks the module;
 //! 4. Brotli compresses it, as it will be served.
 //!
-//! Output: `target/scenes/<renderer>/scenes.js`, `scenes_bg.wasm`, `scenes_bg.wasm.br`.
+//! Output: `public/scenes/<renderer>/scenes.js`, `scenes_bg.wasm`, `scenes_bg.wasm.br` (git-ignored).
 
 use std::fs::{self, File};
 use std::io::{BufReader, BufWriter};
@@ -71,6 +71,9 @@ fn build(root: &Path, renderer: &str) -> Result<Sizes> {
         .input_path(&built)
         .web(true)?
         .typescript(false)
+        // Keep `new URL('scenes_bg.wasm', import.meta.url)` so `init()` finds its .wasm next to the JS;
+        // the library (unlike the CLI) omits it by default.
+        .omit_default_module_path(false)
         .generate(&out_dir)
         .context("wasm-bindgen failed")?;
 
@@ -113,7 +116,8 @@ fn brotli(input: &Path, output: &Path) -> Result<()> {
 
 /// Where `build-scenes` writes one renderer's module.
 pub(crate) fn module_dir(root: &Path, renderer: &str) -> PathBuf {
-    root.join("target").join("scenes").join(renderer)
+    // cargo-leptos copies `public/` to the site root, so the app serves it at /scenes/<renderer>/.
+    root.join("public").join("scenes").join(renderer)
 }
 
 pub(crate) fn workspace_root() -> PathBuf {

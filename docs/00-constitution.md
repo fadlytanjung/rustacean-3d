@@ -69,6 +69,11 @@ merges that the builder cannot explain.
 Rust everywhere a reasonable crate exists. JavaScript is allowed only for the CodeMirror editor
 island (and three.js, if ADR-003 falls back). Each JS dependency is listed in `docs/05` §2.
 
+One more case is allowed: a one-line wasm-bindgen `inline_js` binding for a browser feature that
+Rust cannot call, such as dynamic `import()`. The logic around it stays in Rust, and each binding
+is listed in `docs/05` §2. Code that wasm-bindgen generates does not count as hand-written JS.
+(Amended 2026-12-03 by Fadly, spec 001 T001-12.)
+
 ## P12 — The Rust Book is the source; credit it
 
 Every lesson links its Book section. Book text is adapted, not copied wholesale, under its

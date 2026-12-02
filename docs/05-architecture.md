@@ -28,6 +28,17 @@ flowchart LR
 JavaScript dependencies (constitution P11): CodeMirror 6 only. three.js is added only if ADR-003
 falls back.
 
+One-line JS bindings (constitution P11):
+
+| Binding | Where | Why Rust cannot do it |
+|---|---|---|
+| `import_module(url)`: `return import(url)` | `crates/app/src/spike.rs` | Dynamic `import()` is JavaScript syntax, not a function; it loads a scene module chosen at runtime |
+
+Scene modules during the spike (spec 001): `cargo xtask build-scenes` writes them to
+`public/scenes/<webgpu|webgl2>/` (ignored by git), cargo-leptos copies `public/` to the site root,
+and the `app` service serves them with Brotli. They move to the Cloud Storage bucket with the content
+pipeline (spec 003).
+
 ## 3. Critical flows
 
 ### 3.1 Open a lesson

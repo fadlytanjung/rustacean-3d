@@ -26,8 +26,10 @@
   `rustacean-3d_bg.wasm` (404), then failed to hydrate.
 - `runner`: Rust toolchain image (stable, no network at run time).
 - `stt`: Rust binary plus whisper base model, distroless.
-- Scenes: `cargo xtask build-scenes` writes `target/scenes/<webgl2|webgpu>/` (`scenes.js`,
-  `scenes_bg.wasm`, `scenes_bg.wasm.br`), one module per renderer (T001-10).
+- Scenes: `cargo xtask build-scenes` writes `public/scenes/<webgl2|webgpu>/` (`scenes.js`,
+  `scenes_bg.wasm`, `scenes_bg.wasm.br`; git-ignored), one module per renderer (T001-10). cargo-leptos
+  copies `public/` to the site root, so run `build-scenes` before `cargo leptos watch` to see
+  `/spike/ownership` (T001-12). The image does not hold them yet (T001-13 decides how they deploy).
 - Content: `cargo xtask build-content` writes hashed assets and uploads with `gcloud storage rsync`.
 
 ## 3. Pipeline

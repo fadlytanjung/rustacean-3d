@@ -20,8 +20,9 @@ rustacean-3d/
 │   ├── app/                   Leptos UI (library)
 │   ├── server/                Axum main (binary)
 │   ├── scenes/                Bevy scenes (library + `cargo run -p scenes` viewer + browser entry)
-│   └── xtask/                 `cargo xtask build-scenes`: scene WASM, wasm-opt, Brotli
+│   └── xtask/                 `cargo xtask build-scenes` (scene WASM, wasm-opt, Brotli), `size-check`
 ├── docs/                      specs, ADRs, status
+├── public/                    copied to the site root by cargo-leptos; `public/scenes/` is generated (git-ignored)
 ├── scripts/
 │   ├── deploy-app.sh          build on Cloud Build, deploy, then run check-app.sh
 │   └── check-app.sh           read the service back: caps, labels, /health and / (changes nothing)

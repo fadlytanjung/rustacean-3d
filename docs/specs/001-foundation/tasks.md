@@ -64,7 +64,20 @@
     passed (3 failed for the right reason); then `check`. Boundary: 7,999,999 B passes, 8,000,000 B and 8,000,001 B
     fail ("under 8 MB" read strictly as decimal MB). End-to-end tests use sparse files. Real run: WebGL2
     2,802,037 B (35.0 %), WebGPU 2,326,839 B (29.1 %), exit 0.
-- [ ] **T001-12** Spike page `/spike/ownership` mounts the canvas from Leptos. (AC-001-5)
+- [x] **T001-12** Spike page `/spike/ownership` mounts the canvas from Leptos. (AC-001-5)
+  - Change (2026-12-03): constitution P11 amended by the builder to allow one-line wasm-bindgen bindings;
+    the page loads the scene module from Rust through `import_module` (docs/05 §2). A 25-line JS loader was
+    written first and deleted before commit.
+  - Evidence (2026-12-03): `app` `spike::tests::spike_page_renders_canvas_code_labels_and_play` and
+    `server::tests::spike_route_serves_the_scene_page` (seen failing with the route removed). Throwaway
+    Playwright check on `cargo leptos serve`, headless Chrome: page loads with Play disabled and "Loading the
+    3D scene…"; default run says "Scene ready (webgpu)" and loads `/scenes/webgpu/`; with `navigator.gpu`
+    hidden it says "Scene ready (webgl2)" and loads `/scenes/webgl2/`. In both, the screenshot before Play
+    shows the crate on blue `s1`; 2.5 s after Play it is on green `s2` and `s1` is gone. Space on the focused
+    canvas does the same. No console errors (the browser's own `/favicon.ico` 404 aside); hello page still
+    hydrates. Scene `.wasm` served as `application/wasm` with `content-encoding: br`.
+  - Found and fixed: `wasm-bindgen-cli-support` omits the default `.wasm` path unless told not to
+    (`omit_default_module_path(false)` in xtask); without it `init()` failed.
 - [ ] **T001-13** Measure cold load and fps on the MacBook Air (WebGPU and WebGL2); record in `docs/02` §Spikes; update ADR-003. (AC-001-7, AC-001-8)
 
 ## Slice 4 — CI

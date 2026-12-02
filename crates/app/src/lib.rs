@@ -1,6 +1,12 @@
 //! Leptos UI: components and pages, shared by server rendering and hydration.
 
+mod spike;
+
 use leptos::prelude::*;
+use leptos_router::components::{Route, Router, Routes};
+use leptos_router::path;
+
+use spike::OwnershipSpike;
 
 /// The HTML document around the app. Only the server renders it; the browser hydrates `<App/>`.
 pub fn shell(options: LeptosOptions) -> impl IntoView {
@@ -21,9 +27,24 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
     }
 }
 
-/// The hello page (docs/11 §4): a heading and a button that counts its clicks.
+/// The routes (docs/11 §2).
 #[component]
 pub fn App() -> impl IntoView {
+    view! {
+        <Router>
+            <main>
+                <Routes fallback=|| "Page not found.">
+                    <Route path=path!("") view=HomePage/>
+                    <Route path=path!("spike/ownership") view=OwnershipSpike/>
+                </Routes>
+            </main>
+        </Router>
+    }
+}
+
+/// The hello page (docs/11 §4): a heading and a button that counts its clicks.
+#[component]
+fn HomePage() -> impl IntoView {
     let (count, set_count) = signal(0);
 
     view! {
@@ -44,13 +65,13 @@ pub fn hydrate() {
 
 #[cfg(test)]
 mod tests {
-    use super::App;
+    use super::HomePage;
     use leptos::prelude::*;
 
     /// AC-001-1, server-rendered part: the page shows the title and the counter at 0.
     #[test]
     fn app_renders_title_and_counter_at_zero() {
-        let html = Owner::new().with(|| view! { <App/> }.to_html());
+        let html = Owner::new().with(|| view! { <HomePage/> }.to_html());
 
         // Leptos marks text-node boundaries with `<!>` for hydration; remove them to read the text.
         let text = html.replace("<!>", "");

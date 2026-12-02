@@ -12,6 +12,8 @@ name = "rustacean-3d"
 bin-package = "server"
 lib-package = "app"
 lib-features = ["hydrate"]
+# Copied to the site root; `cargo xtask build-scenes` writes the scene modules to public/scenes/.
+assets-dir = "public"
 site-addr = "127.0.0.1:3000"
 
 [workspace.lints.clippy]
@@ -26,9 +28,5 @@ opt-level = "z"
 lto = "fat"
 codegen-units = 1
 panic = "abort"
-
-# xtask runs wasm-opt and Brotli on large files: optimise them even in dev builds.
-[profile.dev.package.wasm-opt-sys]
-opt-level = 3
 [profile.dev.package.brotli]
 opt-level = 3

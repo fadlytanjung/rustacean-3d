@@ -37,10 +37,17 @@ flowchart LR
 - **Words:** a "Play" button; the code line `let s2 = s1;`; labels `s1` and `s2` under the arms. The
   labels and code are HTML around the canvas, not 3D text, to keep the WASM small and the words
   readable by screen readers (T001-12).
-- **Keyboard:** Space plays the move, Space again resets it (NFR-003).
+- **Keyboard:** with the canvas focused, Space plays the move and Space again resets it; the Play
+  button does the same (NFR-003).
 - **Behaviour:** a crate held by arm `s1` moves to arm `s2` and `s1` fades out (`let s2 = s1;`),
-  AC-001-5.
-- **States:** loading (scene WASM downloading); no WebGPU (falls back to WebGL2, spec edge cases).
+  AC-001-5. After hydration the page picks WebGPU if the browser gives an adapter, otherwise
+  WebGL2, loads `/scenes/<renderer>/scenes.js` and starts it in `<canvas id="scene">` (T001-12).
+- **States:** loading: "Loading the 3D scene…", Play disabled; ready: "Scene ready (webgpu)" or
+  "(webgl2)", Play enabled; failed: "The 3D scene could not load. The text below explains the
+  move.", the words stay. The status line is `aria-live="polite"`.
+- **Not in the spike:** reduced motion and captions (NFR-003), filled in §6 before spec 003. The
+  scene binds to the canvas once per page load, so it is reached by a full page load, not a
+  client-side link.
 
 ## 5. Realtime and caching
 Filled before spec 003.

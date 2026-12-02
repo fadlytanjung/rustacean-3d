@@ -102,4 +102,13 @@ mod tests {
         assert!(html.contains("<h1>rustacean-3d</h1>"), "{html}");
         assert!(html.contains("/pkg/rustacean-3d.js"), "{html}");
     }
+
+    /// AC-001-5, server part: `GET /spike/ownership` is routed and renders the scene's canvas.
+    #[tokio::test]
+    async fn spike_route_serves_the_scene_page() {
+        let (status, html) = get("/spike/ownership").await;
+
+        assert_eq!(status, StatusCode::OK);
+        assert!(html.contains(r#"<canvas id="scene""#), "{html}");
+    }
 }

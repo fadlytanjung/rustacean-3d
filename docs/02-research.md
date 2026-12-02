@@ -48,6 +48,9 @@ profile `wasm-release` (`opt-level = "z"`, fat LTO, 1 codegen unit, `panic = "ab
 | WebGL2 | 34,026,691 B | 13,527,717 B | 2,802,037 B | 102,346 B |
 | WebGPU | 31,783,509 B | 11,943,772 B | 2,326,839 B | 109,462 B |
 
+With the `play()` export for the page (T001-12), same day: WebGL2 2,808,834 B, WebGPU 2,328,803 B after
+Brotli (`cargo xtask size-check`: 35.1 % and 29.1 % of the budget).
+
 | Question | Why it needs a prototype | Time box | Owner | Outcome |
 |---|---|---|---|---|
 | Can one Bevy ownership scene ship under 8 MB compressed and be interactive in under 3 s on a MacBook Air? | Bundle size depends on features used, wasm-opt and Brotli; only a build tells | 1 week | Fadly | Size: yes (below). Load time and fps: pending (T001-13) |
