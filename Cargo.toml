@@ -6,6 +6,14 @@ resolver = "3"
 edition = "2024"
 publish = false
 
+# cargo-leptos: builds `server` for the machine and `app` to WebAssembly (ADR-002).
+[[workspace.metadata.leptos]]
+name = "rustacean-3d"
+bin-package = "server"
+lib-package = "app"
+lib-features = ["hydrate"]
+site-addr = "127.0.0.1:3000"
+
 [workspace.lints.clippy]
 # docs/13 §4: no unwrap() or expect() outside tests and main start-up.
 unwrap_used = "warn"

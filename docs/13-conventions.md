@@ -7,7 +7,7 @@
 ```
 rustacean-3d/
 ├── AGENTS.md                  agent guide (read first)
-├── Cargo.toml                 workspace: members, edition, shared lints
+├── Cargo.toml                 workspace: members, edition, shared lints, cargo-leptos settings
 ├── Cargo.lock                 committed; pins every dependency
 ├── rust-toolchain.toml        stable toolchain + wasm32 target
 ├── clippy.toml                lets tests use unwrap()/expect()

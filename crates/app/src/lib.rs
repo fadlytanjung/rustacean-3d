@@ -2,6 +2,25 @@
 
 use leptos::prelude::*;
 
+/// The HTML document around the app. Only the server renders it; the browser hydrates `<App/>`.
+pub fn shell(options: LeptosOptions) -> impl IntoView {
+    view! {
+        <!DOCTYPE html>
+        <html lang="en">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title>"rustacean-3d"</title>
+                <AutoReload options=options.clone()/>
+                <HydrationScripts options/>
+            </head>
+            <body>
+                <App/>
+            </body>
+        </html>
+    }
+}
+
 /// The hello page (docs/11 §4): a heading and a button that counts its clicks.
 #[component]
 pub fn App() -> impl IntoView {
@@ -13,6 +32,14 @@ pub fn App() -> impl IntoView {
             "Clicked " {count} " times"
         </button>
     }
+}
+
+/// Browser entry point: attaches the event handlers to the HTML the server already sent.
+#[cfg(feature = "hydrate")]
+#[wasm_bindgen::prelude::wasm_bindgen]
+pub fn hydrate() {
+    console_error_panic_hook::set_once();
+    leptos::mount::hydrate_body(App);
 }
 
 #[cfg(test)]

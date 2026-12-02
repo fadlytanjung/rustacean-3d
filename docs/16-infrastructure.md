@@ -9,6 +9,10 @@
 ## 2. Build
 - `app`: `cargo leptos build --release` in a multi-stage Dockerfile with cargo-chef caching;
   final image distroless.
+- Always build `server` and the browser bundle together with `cargo leptos`. A plain `cargo build`
+  gives a server whose HTML does not match the bundle: cargo-leptos sets `LEPTOS_OUTPUT_NAME` at
+  compile time and, in dev builds, `--cfg erase_components`. Seen in T001-04: the page asked for
+  `rustacean-3d_bg.wasm` (404), then failed to hydrate.
 - `runner`: Rust toolchain image (stable, no network at run time).
 - `stt`: Rust binary plus whisper base model, distroless.
 - Content: `cargo xtask build-content` writes hashed assets and uploads with `gcloud storage rsync`.
@@ -24,6 +28,10 @@ GitHub Actions with Workload Identity Federation (no JSON keys):
 ## 4. Configuration
 | Variable | Purpose | Default | Secret? |
 |---|---|---|---|
+| `LEPTOS_SITE_ADDR` | Address and port `server` listens on | `127.0.0.1:3000` (Cargo.toml metadata); Cloud Run needs `0.0.0.0:8080` | no |
+| `LEPTOS_SITE_ROOT` | Folder holding the browser bundle (`pkg/`) | `.`; cargo-leptos sets `target/site` | no |
+| `LEPTOS_ENV` | `DEV` or `PROD` | `DEV`; the container sets `PROD` | no |
+| `RUST_LOG` | Log filter (`tracing-subscriber` syntax) | `info` | no |
 | `GCP_PROJECT` | Project id | — | no |
 | `FIRESTORE_DATABASE` | Database id | `(default)` | no |
 | `ASSETS_BASE_URL` | Public bucket URL | — | no |

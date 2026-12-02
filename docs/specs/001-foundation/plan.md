@@ -7,7 +7,7 @@ Run. Then the spike, which is the biggest risk in the project.
 ## Slice 1 — Workspace and hello page (proves: toolchain and Leptos SSR work)
 | # | Change | File(s) | Depends on |
 |---|---|---|---|
-| 1 | Cargo workspace, edition 2024, shared lints | `Cargo.toml`, `rust-toolchain.toml`, `.cargo/config.toml` | — |
+| 1 | Cargo workspace, edition 2024, shared lints | `Cargo.toml`, `rust-toolchain.toml`, `clippy.toml` | — |
 | 2 | `app` crate: `App` component with a counter | `crates/app/src/lib.rs` | 1 |
 | 3 | `server` crate: Axum main, Leptos routes, `/healthz`, request logs with `tracing` | `crates/server/src/main.rs` | 2 |
 | 4 | cargo-leptos metadata | `Cargo.toml` `[[workspace.metadata.leptos]]` | 2, 3 |
@@ -47,7 +47,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | tokio | 1 | Async runtime |
 | tower (dev only, feature `util`) | 0.5 | Route tests call the router with `oneshot`, no socket |
 | bevy | 0.20 (minimal features) | Spike (ADR-003) |
-| wasm-bindgen | latest | WASM glue |
+| wasm-bindgen | 0.2 (cargo-leptos uses the version in `Cargo.lock`) | WASM glue |
 | tracing, tracing-subscriber (feature `env-filter`) | 0.1, 0.3 | Logs to stdout, level from `RUST_LOG` |
 | tower-http (feature `trace`) | 0.6 | One log line per request (`TraceLayer`) |
 | console_error_panic_hook | 0.1 | Readable Rust panics in the browser console (hydrate only) |

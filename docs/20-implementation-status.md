@@ -5,7 +5,7 @@
 > named) → **Deployed** · **Partial** (built without a test that would catch a regression) ·
 > **Cut** (deliberately dropped, with reason).
 
-_Last updated: 2026-12-02 — T001-03 App component._
+_Last updated: 2026-12-02 — T001-04, slice 1 done._
 
 ## Components
 
@@ -13,7 +13,7 @@ _Last updated: 2026-12-02 — T001-03 App component._
 |---|---|---|---|
 | Repository, docs skeleton, agent guide | — | Built | `anycrew init`, preset `rust-leptos-bevy` |
 | Docs: constitution, 01–05, 09, 16, 19, ADR-001 to 010 | — | Built | From the SDD review doc, 2026-12-02 |
-| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | In progress | T001-01 to T001-03 done: workspace; `GET /healthz` (`server::tests::healthz_ok`, AC-001-2); `App` hello page (`app::tests::app_renders_title_and_counter_at_zero`, AC-001-1 server-rendered part). |
+| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | In progress | Slice 1 done (T001-01 to T001-04): AC-001-1 by `server::tests::root_serves_rendered_app_with_hydration_script`, `app::tests::app_renders_title_and_counter_at_zero` and a recorded browser check; AC-001-2 by `server::tests::healthz_ok`. Request logs built. |
 | Content pipeline, lesson player, auth, quiz + progress, guardrails | 002–004, 006, 009 | Not specified | M1 |
 
 ## Gaps
@@ -23,4 +23,6 @@ _Last updated: 2026-12-02 — T001-03 App component._
 - No automated layer check: imports are only checked in review (docs/13 §2).
 - Coverage floors in docs/15 are not enforced: no coverage tool in the check command yet.
 - No contract test: nothing checks the routes against `contracts/openapi.yaml`.
+- The check command never compiles the browser build (`app` with `hydrate`). Clippy on it was run by
+  hand for T001-04; CI (T001-14) should add it.
 - Region and product name are open (`01` §9).

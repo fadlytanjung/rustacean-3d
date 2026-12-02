@@ -8,8 +8,14 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+app = { version = "0.1.0", path = "../app", features = ["ssr"] }
 axum = "0.8"
+leptos = { version = "0.8", features = ["ssr"] }
+leptos_axum = "0.8"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower-http = { version = "0.6", features = ["trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }

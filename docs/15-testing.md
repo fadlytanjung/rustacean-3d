@@ -7,7 +7,7 @@
 | Layer | What | Runs | Gate? | Location |
 |---|---|---|---|---|
 | Unit | Pure functions and modules; Leptos components rendered to HTML with `to_html()` (first: `app::tests::app_renders_title_and_counter_at_zero`) | every check command | ✔ | `#[cfg(test)] mod tests` next to the code |
-| Integration | HTTP routes called in-process with `tower::ServiceExt::oneshot` on `server::router()`, no socket; first: `server::tests::healthz_ok` | every check command | ✔ | `#[cfg(test)]` in the crate, or `crates/<crate>/tests/` |
+| Integration | HTTP routes called in-process with `tower::ServiceExt::oneshot` on `server::router()`, no socket: `server::tests::healthz_ok`, `server::tests::root_serves_rendered_app_with_hydration_script` | every check command | ✔ | `#[cfg(test)]` in the crate, or `crates/<crate>/tests/` |
 | Scenario / E2E | Browser flows | not chosen yet; decided by spec 003 | — | — |
 | Contract | Routes match `contracts/openapi.yaml` | not built yet (gap in docs/20) | planned ✔ | — |
 | Visual / a11y | Screens at agreed widths; accessibility checklist (NFR-003) | not chosen yet; decided by spec 003 | — | — |
@@ -16,6 +16,9 @@
 The check command is
 `cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo nextest run --workspace`.
 Tests run with [cargo-nextest](https://nexte.st/). nextest fails when a run finds no tests at all.
+
+**Browser checks.** Until spec 003 picks an E2E tool, hydration is checked by hand or with a
+throwaway headless-browser script, and the result is recorded with a date in the task (T001-04).
 
 **Naming.** A test is named after the behaviour it proves (`healthz_ok`). Its acceptance criterion
 ID is in the name (`test_ac001_2_…`) or in its doc comment (`/// AC-001-2: …`), so it can be traced
