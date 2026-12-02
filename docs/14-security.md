@@ -1,5 +1,8 @@
 # 14 — Security
 
+> **Status:** template. Filled by `/crew-security` before spec 006 (auth), the first spec that holds
+> user data. Spec 001 serves only a public page and `/healthz`, with no data and no auth.
+
 ## 1. Assets and actors
 ## 2. Trust boundaries
 ```mermaid

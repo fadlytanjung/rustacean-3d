@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info:
+  title: rustacean-3d app
+  version: 0.1.0
+  description: >
+    Plain HTTP endpoints of the `app` service. Leptos server functions are not listed here
+    (docs/10 §1).
+paths:
+  /healthz:
+    get:
+      summary: Liveness check
+      description: Used by Cloud Run and uptime probes. No authentication. (AC-001-2)
+      operationId: healthz
+      responses:
+        "200":
+          description: The server is running.
+          content:
+            text/plain:
+              schema:
+                type: string
+                const: ok

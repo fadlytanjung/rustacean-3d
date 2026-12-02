@@ -6,13 +6,36 @@
 ## 1. Layers
 | Layer | What | Runs | Gate? | Location |
 |---|---|---|---|---|
-| Unit | | every `cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo nextest run --workspace` | ✔ | |
-| Integration | | every `cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo nextest run --workspace` | ✔ | |
-| Scenario / E2E | | | | |
-| Contract | | | ✔ | |
-| Visual / a11y | | | | |
-| Evals | real models, on demand | | ✘ | |
-Coverage floors: domain ≥ 90 %, services ≥ 80 % (floors, not goals).
+| Unit | Pure functions and modules | every check command | ✔ | `#[cfg(test)] mod tests` next to the code |
+| Integration | HTTP routes called in-process with `tower::ServiceExt::oneshot` on `server::router()`, no socket; first: `server::tests::healthz_ok` | every check command | ✔ | `#[cfg(test)]` in the crate, or `crates/<crate>/tests/` |
+| Scenario / E2E | Browser flows | not chosen yet; decided by spec 003 | — | — |
+| Contract | Routes match `contracts/openapi.yaml` | not built yet (gap in docs/20) | planned ✔ | — |
+| Visual / a11y | Screens at agreed widths; accessibility checklist (NFR-003) | not chosen yet; decided by spec 003 | — | — |
+| Evals | real models, on demand | see docs/06 | ✘ | — |
+
+The check command is
+`cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo nextest run --workspace`.
+Tests run with [cargo-nextest](https://nexte.st/). nextest fails when a run finds no tests at all.
+
+**Naming.** A test is named after the behaviour it proves (`healthz_ok`). Its acceptance criterion
+ID is in the name (`test_ac001_2_…`) or in its doc comment (`/// AC-001-2: …`), so it can be traced
+from docs/04.
+
+**Coverage floors:** domain ≥ 90 %, services ≥ 80 % (floors, not goals). Not enforced yet: it needs
+a coverage tool in the check command, which needs a plan note first (gap in docs/20).
+
 ## 2. Gates per change
+| Gate | Command | Status |
+|---|---|---|
+| Format, lint, tests | the check command above | Built (T001-01, T001-02) |
+| WASM size budget (8 MB after wasm-opt and Brotli, NFR-001) | `cargo xtask size-check` | Specified (T001-11) |
+| CI runs every gate on each pull request | `.github/workflows/ci.yml` | Specified (T001-14) |
+
 ## 3. Ground truth and fixtures
+- Synthetic data only, marked as such (constitution, `.agents/rules/40-security-and-data.md`).
+- Every port gets an in-memory fake next to its trait; the first ports arrive in spec 004.
+- No fixtures exist yet. Spec 001 tests use literal requests and expected responses taken from the
+  acceptance criteria.
+
 ## 4. Evals
+Only for model-backed steps; see [06 — Agent design](06-agent-design.md). Spec 001 has none.

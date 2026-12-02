@@ -7,29 +7,44 @@
 ```
 rustacean-3d/
 ├── AGENTS.md                  agent guide (read first)
-├── docs/                      specs, ADRs, status
-├── contracts/                 machine-readable contracts
+├── Cargo.toml                 workspace: members, edition, shared lints
+├── Cargo.lock                 committed; pins every dependency
+├── rust-toolchain.toml        stable toolchain + wasm32 target
+├── clippy.toml                lets tests use unwrap()/expect()
+├── contracts/
+│   └── openapi.yaml           HTTP contract (authoritative, docs/10)
 ├── crates/
-├── crates/app/
+│   ├── app/                   Leptos UI (library)
+│   └── server/                Axum main (binary)
+├── docs/                      specs, ADRs, status
 └── .agents/                   rules, skills, agents (anycrew)
 ```
+Crates `scenes`, `quiz`, `content`, `runner`, `stt` and `xtask` are added under `crates/` by the
+spec that first needs them (docs/05 §9).
+
 ## 2. Layers and allowed imports
-| Layer | May import | Must not |
-|---|---|---|
-Enforced by: <tool> in `cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo nextest run --workspace`.
+The layer table lives in [05 §4](05-architecture.md#4-boundaries-and-layers); this page does not
+repeat it. Each crate is a layer.
+
+Enforced by: Cargo. A crate can only `use` crates listed in its own `Cargo.toml`, so a forbidden
+import shows up as a new line in that file and is checked in review (`/crew-review`). No automated
+layer check runs in the check command yet (gap in docs/20).
+
 ## 3. Patterns we use, and where
 | Pattern | Where | Why |
 |---|---|---|
-| Ports & adapters | | swap external systems for fakes |
-| Composition root | | no globals |
-| Policy as configuration | | reviewable rules |
+| Composition root | `crates/server/src/main.rs`: `main` builds the router and, later, wires adapters into ports | no globals |
+| Router factory | `server::router()` returns the routes without binding a socket | route tests run in-process (docs/15 §1) |
+| Ports & adapters | `server::ports` and `server::adapters` (05 §4); not built yet, first port `CodeRunner` in spec 004 | swap external systems for fakes |
+| Policy as configuration | limits as environment variables (docs/16 §4); first used in spec 009 | reviewable rules |
+
 ## 4. Language conventions
-<!-- Filled from the preset; edit freely. -->
 ### Backend
 - Rust stable, edition 2024, one Cargo workspace; `cargo fmt` and `cargo clippy -D warnings` clean.
 - Crates: `app` (Leptos UI, shared SSR/hydrate), `server` (Axum main), `scenes` (Bevy), `quiz` (pure logic, no I/O), `content` (lesson loaders), `runner`, `stt`, `xtask`.
+- Every crate inherits the workspace settings: `edition.workspace = true`, `publish.workspace = true` and `[lints] workspace = true`.
 - Pure logic lives in crates with no I/O; Firestore, HTTP and GCP access sit behind traits in `server` adapters.
-- Errors: `thiserror` in libraries, `anyhow` only in binaries and xtask; no `unwrap()` or `expect()` outside tests and `main` startup.
+- Errors: `thiserror` in libraries, `anyhow` only in binaries and xtask; no `unwrap()` or `expect()` outside tests and `main` startup. Enforced by clippy `unwrap_used` and `expect_used` in `[workspace.lints.clippy]`; `clippy.toml` allows them in tests. `main` returns `Result` and uses `?` where it can; any other start-up `expect()` carries `#[expect(clippy::expect_used, reason = "…")]`.
 - Async on Tokio; no blocking calls on the runtime; CPU-heavy work goes to `spawn_blocking` or its own service.
 - Logging with `tracing`; never log tokens, cookies or personal data.
 - Tests next to the code (`#[cfg(test)]`), integration tests in `tests/`; property tests with `proptest` for quiz grading and FSRS scheduling.
@@ -39,5 +54,7 @@ Enforced by: <tool> in `cargo fmt --all --check && cargo clippy --workspace --al
 - Leptos 0.8 components with signals; no JS frameworks; JS only for the CodeMirror island.
 - Bevy scenes are loaded per lesson and must stay under the WASM size budget in docs/05.
 - Every scene has captions and a text walk-through; keyboard controls; respects prefers-reduced-motion.
+
 ## 5. Git conventions
-- Branch per spec; commit `feat(NNN): …` with `Tasks:` and `AC:` trailers; one task per commit.
+- Branch per spec (`spec/NNN-name`); commit `feat(NNN): …` with `Tasks:` and `AC:` trailers; one task per commit. Docs-only alignment commits use `docs(NNN): …`.
+- A spec branch merges to `main` only when its gates are green and the builder can explain the diff (constitution P10).

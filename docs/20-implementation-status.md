@@ -5,7 +5,7 @@
 > named) → **Deployed** · **Partial** (built without a test that would catch a regression) ·
 > **Cut** (deliberately dropped, with reason).
 
-_Last updated: 2026-12-02 — T001-02 healthz._
+_Last updated: 2026-12-02 — docs aligned with spec 001 so far._
 
 ## Components
 
@@ -18,5 +18,11 @@ _Last updated: 2026-12-02 — T001-02 healthz._
 
 ## Gaps
 
-- Docs 06, 10–15, 17 are still templates; filled by `/crew-design`, `/crew-security` and later specs.
+- Templates, each with a status line naming its owner: 06 (`/crew-llm`), 12 (`/crew-design`, before
+  003), 14 (`/crew-security`, before 006), 17 (no owner yet). Partly filled from spec 001: 10, 11, 13, 15.
+- No automated layer check: imports are only checked in review (docs/13 §2).
+- Coverage floors in docs/15 are not enforced: no coverage tool in the check command yet.
+- No contract test: nothing checks the routes against `contracts/openapi.yaml`.
+- Open question: plan 001 lists `tracing`, but no 001 task uses it. Decide whether T001-04 adds
+  request logs before the first deploy (T001-07).
 - Region and product name are open (`01` §9).

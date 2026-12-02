@@ -37,7 +37,7 @@ Run. Then the spike, which is the biggest risk in the project.
 **Done when:** AC-001-9 passes on a pull request.
 
 ## Contract and data changes
-- None (no API beyond `/healthz`; no data).
+- `GET /healthz` is added to `contracts/openapi.yaml` (docs/10). No data changes.
 
 ## Dependencies
 | Package | Version | Why |
