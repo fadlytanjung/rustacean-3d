@@ -6,11 +6,13 @@ info:
     Plain HTTP endpoints of the `app` service. Leptos server functions are not listed here
     (docs/10 §1).
 paths:
-  /healthz:
+  /health:
     get:
       summary: Liveness check
-      description: Used by Cloud Run and uptime probes. No authentication. (AC-001-2)
-      operationId: healthz
+      description: >
+        Used by uptime probes. No authentication. (AC-001-2) Not `/healthz`: Cloud Run reserves
+        some paths ending in `z` and answers them itself.
+      operationId: health
       responses:
         "200":
           description: The server is running.

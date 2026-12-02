@@ -14,7 +14,7 @@
 ## 2. Resources
 | Resource | Endpoints | Notes |
 |---|---|---|
-| Health | `GET /healthz` | No auth. 200 with `text/plain` body `ok`. Spec 001, AC-001-2, test `server::tests::healthz_ok` |
+| Health | `GET /health` | No auth. 200 with `text/plain` body `ok`. Spec 001, AC-001-2, test `server::tests::health_ok`. Never a path ending in `z`: Cloud Run reserves some of them |
 
 ## 3. Errors
 Decided by spec 004, the first spec with an endpoint that can fail.

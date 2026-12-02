@@ -18,10 +18,10 @@ on measured size and load time.
 
 ### US-001-1: Run the app locally
 - **AC-001-1** Given a fresh clone with the setup command run, when the builder runs `cargo leptos watch`, then `http://localhost:3000/` shows "rustacean-3d" rendered on the server and hydrated (a counter button works).
-- **AC-001-2** Given the server is running, when `GET /healthz` is called, then it returns 200 with body `ok`.
+- **AC-001-2** Given the server is running, when `GET /health` is called, then it returns 200 with body `ok`.
 
 ### US-001-2: Deploy to Cloud Run
-- **AC-001-3** Given the image is built, when it is deployed to the chosen region, then the public URL serves the same page and `/healthz`.
+- **AC-001-3** Given the image is built, when it is deployed to the chosen region, then the public URL serves the same page and `/health`.
 - **AC-001-4** Given the deployed service, when its configuration is read, then min instances is 0, max instances is 3, concurrency is 80, 1 vCPU, 512 MiB.
 
 ### US-001-3: Bevy ownership scene spike (ADR-003)
@@ -46,3 +46,4 @@ away or moved into `scenes` by spec 003.
 |---|---|---|
 | 2026-12-02 | First draft from the SDD | Start docs-first |
 | 2026-12-02 | T001-04 also adds request logs with `tracing` | The first deploy (T001-07) should not run without request logs; builder's decision |
+| 2026-12-03 | Health check path `/healthz` → `/health` (AC-001-2, AC-001-3) | Cloud Run reserves some paths ending in `z`: on the first deploy `/healthz` returned Google's 404 page and never reached the container ([Cloud Run known issues](https://cloud.google.com/run/docs/issues)); builder's decision |

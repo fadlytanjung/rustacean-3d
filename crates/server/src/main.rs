@@ -15,7 +15,8 @@ fn router(options: LeptosOptions) -> Router {
     let routes = generate_route_list(App);
 
     Router::new()
-        .route("/healthz", get(healthz))
+        // Not `/healthz`: Cloud Run reserves some paths ending in `z` (docs/10).
+        .route("/health", get(health))
         .leptos_routes(&options, routes, {
             let options = options.clone();
             move || shell(options.clone())
@@ -37,8 +38,8 @@ fn router(options: LeptosOptions) -> Router {
         .with_state(options)
 }
 
-/// Liveness check for Cloud Run and uptime probes.
-async fn healthz() -> &'static str {
+/// Liveness check for uptime probes.
+async fn health() -> &'static str {
     "ok"
 }
 
@@ -83,10 +84,10 @@ mod tests {
         (status, String::from_utf8(body.to_vec()).unwrap())
     }
 
-    /// AC-001-2: `GET /healthz` returns 200 with body `ok`.
+    /// AC-001-2: `GET /health` returns 200 with body `ok`.
     #[tokio::test]
-    async fn healthz_ok() {
-        let (status, body) = get("/healthz").await;
+    async fn health_ok() {
+        let (status, body) = get("/health").await;
 
         assert_eq!(status, StatusCode::OK);
         assert_eq!(body, "ok");

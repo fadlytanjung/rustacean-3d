@@ -12,7 +12,7 @@ Filled before spec 003.
 | `/` | Hello page that proves server rendering and hydration (spec 001, AC-001-1); replaced by the chapter map in spec 003 | none | everyone |
 | `/spike/ownership` | Bevy spike for ADR-003 (spec 001, AC-001-5); removed or moved by spec 003 | scene WASM | everyone |
 
-`/healthz` is an HTTP endpoint, not a page (docs/10).
+`/health` is an HTTP endpoint, not a page (docs/10).
 
 ## 3. Screen flow
 The two spec 001 pages are not linked to each other. The real flow is drawn before spec 003.
