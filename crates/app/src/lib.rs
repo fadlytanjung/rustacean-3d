@@ -1,1 +1,33 @@
 //! Leptos UI: components and pages, shared by server rendering and hydration.
+
+use leptos::prelude::*;
+
+/// The hello page (docs/11 §4): a heading and a button that counts its clicks.
+#[component]
+pub fn App() -> impl IntoView {
+    let (count, set_count) = signal(0);
+
+    view! {
+        <h1>"rustacean-3d"</h1>
+        <button on:click=move |_| set_count.update(|n| *n += 1)>
+            "Clicked " {count} " times"
+        </button>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::App;
+    use leptos::prelude::*;
+
+    /// AC-001-1, server-rendered part: the page shows the title and the counter at 0.
+    #[test]
+    fn app_renders_title_and_counter_at_zero() {
+        let html = Owner::new().with(|| view! { <App/> }.to_html());
+
+        // Leptos marks text-node boundaries with `<!>` for hydration; remove them to read the text.
+        let text = html.replace("<!>", "");
+        assert!(text.contains("<h1>rustacean-3d</h1>"), "{html}");
+        assert!(text.contains("Clicked 0 times"), "{html}");
+    }
+}

@@ -5,7 +5,7 @@
 > named) → **Deployed** · **Partial** (built without a test that would catch a regression) ·
 > **Cut** (deliberately dropped, with reason).
 
-_Last updated: 2026-12-02 — docs aligned with spec 001 so far._
+_Last updated: 2026-12-02 — T001-03 App component._
 
 ## Components
 
@@ -13,7 +13,7 @@ _Last updated: 2026-12-02 — docs aligned with spec 001 so far._
 |---|---|---|---|
 | Repository, docs skeleton, agent guide | — | Built | `anycrew init`, preset `rust-leptos-bevy` |
 | Docs: constitution, 01–05, 09, 16, 19, ADR-001 to 010 | — | Built | From the SDD review doc, 2026-12-02 |
-| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | In progress | T001-01, T001-02 done: workspace `app` + `server`; `GET /healthz` covered by `server::tests::healthz_ok` (AC-001-2). |
+| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | In progress | T001-01 to T001-03 done: workspace; `GET /healthz` (`server::tests::healthz_ok`, AC-001-2); `App` hello page (`app::tests::app_renders_title_and_counter_at_zero`, AC-001-1 server-rendered part). |
 | Content pipeline, lesson player, auth, quiz + progress, guardrails | 002–004, 006, 009 | Not specified | M1 |
 
 ## Gaps
