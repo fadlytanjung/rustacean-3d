@@ -45,6 +45,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | leptos, leptos_axum, leptos_router | 0.8 | UI and SSR (ADR-002) |
 | axum | 0.8 | HTTP server |
 | tokio | 1 | Async runtime |
+| tower (dev only, feature `util`) | 0.5 | Route tests call the router with `oneshot`, no socket |
 | bevy | 0.20 (minimal features) | Spike (ADR-003) |
 | wasm-bindgen | latest | WASM glue |
 | tracing, tracing-subscriber | latest | Logs |

@@ -6,7 +6,7 @@
 
 - [x] **T001-01** **By hand** Create the Cargo workspace with `crates/app` and `crates/server`; read Book ch. 1 and ch. 14.3 (workspaces) first. (AC-001-1)
   - Deviation (2026-12-02): written by the agent at the builder's request, not by hand. P10 still holds: the branch does not merge until the builder can explain each file. `.cargo/config.toml` deferred until a task needs it.
-- [ ] **T001-02** **TDD** `GET /healthz` returns 200 `ok`: test `server::tests::healthz_ok`, then the route in `crates/server/src/main.rs`. (AC-001-2)
+- [x] **T001-02** **TDD** `GET /healthz` returns 200 `ok`: test `server::tests::healthz_ok`, then the route in `crates/server/src/main.rs`. (AC-001-2)
 - [ ] **T001-03** **By hand** `App` component with a counter signal in `crates/app/src/lib.rs`. (AC-001-1)
 - [ ] **T001-04** Wire Leptos SSR into Axum with cargo-leptos metadata; verify hydration in the browser. (AC-001-1)
 
