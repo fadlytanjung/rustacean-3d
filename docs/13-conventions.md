@@ -23,7 +23,8 @@ rustacean-3d/
 │   └── xtask/                 `cargo xtask build-scenes`: scene WASM, wasm-opt, Brotli
 ├── docs/                      specs, ADRs, status
 ├── scripts/
-│   └── deploy-app.sh          build on Cloud Build, deploy, check caps and /healthz
+│   ├── deploy-app.sh          build on Cloud Build, deploy, then run check-app.sh
+│   └── check-app.sh           read the service back: caps, labels, /health and / (changes nothing)
 └── .agents/                   rules, skills, agents (anycrew)
 ```
 Crates `quiz`, `content`, `runner` and `stt` are added under `crates/` by the

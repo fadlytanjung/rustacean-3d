@@ -58,11 +58,13 @@ GitHub Actions with Workload Identity Federation (no JSON keys):
 | `RUNS_PER_DAY`, `VOICE_SECONDS_PER_DAY` | Per-user limits | 60, 300 | no |
 
 ## 5. Deploy
+Caps are set at both levels: `--max` caps the whole service (all revisions together; Cloud Run
+defaults it to 20), `--max-instances` caps each revision. `scripts/check-app.sh` reads both back.
 Cloud Run service names carry a `rustacean-` prefix and every resource the label `app=rustacean-3d`,
 because the project is shared with other apps (ADR-005 amendment).
 ```bash
 gcloud run deploy rustacean-app --image $REGION-docker.pkg.dev/$GCP_PROJECT/rustacean/app:$SHA \
-  --region $REGION --labels app=rustacean-3d --min-instances 0 --max-instances 3 --concurrency 80 \
+  --region $REGION --labels app=rustacean-3d --min 0 --max 3 --min-instances 0 --max-instances 3 --concurrency 80 \
   --cpu 1 --memory 512Mi --set-secrets GITHUB_CLIENT_SECRET=github-client-secret:latest,COOKIE_KEY=cookie-key:latest
 gcloud run deploy rustacean-runner --image .../runner:$SHA --region $REGION --labels app=rustacean-3d --no-allow-unauthenticated \
   --min-instances 0 --max-instances 2 --concurrency 2 --cpu 2 --memory 2Gi \
