@@ -40,7 +40,12 @@
     crate is spawned); `cargo run -p scenes` opens a window on the Apple M4 GPU with no warnings or errors in 10 s.
     The camera uses `Tonemapping::AcesFitted` because the default needs lookup tables (`tonemapping_luts`) that
     add WASM size. A screenshot was not possible from the agent's terminal (no screen-recording permission).
-- [ ] **T001-09** Ownership move scene: two arms, one crate, Play tween, fade of `s1`. (AC-001-5)
+- [x] **T001-09** Ownership move scene: two arms, one crate, Play tween, fade of `s1`. (AC-001-5)
+  - Evidence (2026-12-03): `scenes::ownership::tests::test_ac001_5_crate_waits_on_s1_until_play` and
+    `test_ac001_5_play_moves_crate_to_s2_and_fades_s1` with injected time (the fade test fails when `s1` stops
+    fading); boundary and monotonic tests for `move_progress`. Native window runs with no warnings.
+    Play is the Space key for now; the HTML Play button and the `s1`/`s2` labels come with the page (T001-12).
+    Replaces the T001-08 cube scene: its one-crate check lives on in `scene_has_one_crate_and_two_arms`.
 - [ ] **T001-10** `cargo xtask build-scenes`: wasm-bindgen, wasm-opt -Oz, Brotli. (AC-001-6)
 - [ ] **T001-11** **TDD** `cargo xtask size-check` fails over 8 MB: test `xtask::size::over_budget_fails`. (AC-001-6)
 - [ ] **T001-12** Spike page `/spike/ownership` mounts the canvas from Leptos. (AC-001-5)

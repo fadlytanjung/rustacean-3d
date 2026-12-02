@@ -32,7 +32,12 @@ flowchart LR
 - **Responsive:** browser defaults; no design system yet (docs/12).
 
 ### Ownership spike `/spike/ownership`
-- **Words:** a "Play" button.
+- **Scene (built natively in T001-09):** floor; arm `s1` (blue) on the left holding the crate (orange);
+  arm `s2` (green) on the right. The move takes 1.5 s and the crate arcs over the gap.
+- **Words:** a "Play" button; the code line `let s2 = s1;`; labels `s1` and `s2` under the arms. The
+  labels and code are HTML around the canvas, not 3D text, to keep the WASM small and the words
+  readable by screen readers (T001-12).
+- **Keyboard:** Space plays the move, Space again resets it (NFR-003).
 - **Behaviour:** a crate held by arm `s1` moves to arm `s2` and `s1` fades out (`let s2 = s1;`),
   AC-001-5.
 - **States:** loading (scene WASM downloading); no WebGPU (falls back to WebGL2, spec edge cases).
