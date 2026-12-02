@@ -18,7 +18,7 @@ use wasm_bindgen_cli_support::Bindgen;
 use wasm_opt::{Feature, OptimizationOptions};
 
 /// Browser renderers; each becomes its own module.
-const RENDERERS: [&str; 2] = ["webgl2", "webgpu"];
+pub(crate) const RENDERERS: [&str; 2] = ["webgl2", "webgpu"];
 const TARGET: &str = "wasm32-unknown-unknown";
 const PROFILE: &str = "wasm-release";
 
@@ -65,7 +65,7 @@ fn build(root: &Path, renderer: &str) -> Result<Sizes> {
         .join(PROFILE)
         .join("scenes.wasm");
 
-    let out_dir = root.join("target").join("scenes").join(renderer);
+    let out_dir = module_dir(root, renderer);
     fs::create_dir_all(&out_dir)?;
     Bindgen::new()
         .input_path(&built)
@@ -111,7 +111,12 @@ fn brotli(input: &Path, output: &Path) -> Result<()> {
     Ok(())
 }
 
-fn workspace_root() -> PathBuf {
+/// Where `build-scenes` writes one renderer's module.
+pub(crate) fn module_dir(root: &Path, renderer: &str) -> PathBuf {
+    root.join("target").join("scenes").join(renderer)
+}
+
+pub(crate) fn workspace_root() -> PathBuf {
     // crates/xtask -> crates -> workspace root
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }

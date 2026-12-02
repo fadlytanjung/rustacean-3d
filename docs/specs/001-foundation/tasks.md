@@ -52,7 +52,11 @@
     WebGL2 2,802,037 B, WebGPU 2,326,839 B (table in `docs/02` §Spikes); both pipelines in 5 min 12 s on the
     builder's Mac. Clippy is clean on the WASM build (`--target wasm32-unknown-unknown --features webgl2`).
     The pass/fail check against 8 MB is T001-11.
-- [ ] **T001-11** **TDD** `cargo xtask size-check` fails over 8 MB: test `xtask::size::over_budget_fails`. (AC-001-6)
+- [x] **T001-11** **TDD** `cargo xtask size-check` fails over 8 MB: test `xtask::size::over_budget_fails`. (AC-001-6)
+  - Evidence (2026-12-03): tests in `xtask` `size::tests` written first and seen failing against a stub that always
+    passed (3 failed for the right reason); then `check`. Boundary: 7,999,999 B passes, 8,000,000 B and 8,000,001 B
+    fail ("under 8 MB" read strictly as decimal MB). End-to-end tests use sparse files. Real run: WebGL2
+    2,802,037 B (35.0 %), WebGPU 2,326,839 B (29.1 %), exit 0.
 - [ ] **T001-12** Spike page `/spike/ownership` mounts the canvas from Leptos. (AC-001-5)
 - [ ] **T001-13** Measure cold load and fps on the MacBook Air (WebGPU and WebGL2); record in `docs/02` §Spikes; update ADR-003. (AC-001-7, AC-001-8)
 

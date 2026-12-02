@@ -17,7 +17,7 @@
 | FR-010 | P0 | 002 | | |
 | FR-011 | P2 | later | | |
 | FR-012 | P2 | later | | |
-| NFR-001 | P0 | 001 | | |
+| NFR-001 | P0 | 001 | `xtask` `size::tests::*` (budget check); `cargo xtask size-check` | Size: WebGL2 2,802,037 B, WebGPU 2,326,839 B, 2026-12-03 (`02` §Spikes). Load time: pending T001-13 |
 | NFR-002 | P0 | 001, 003 | | |
 | NFR-003 | P0 | 003 | | |
 | NFR-004 | P0 | 005 | | |
