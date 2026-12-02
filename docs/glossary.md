@@ -11,3 +11,6 @@
 | Learning mode | Rules that keep the builder learning: By-hand tasks, "Rust you just met" notes (constitution P10) |
 | By hand | A task the builder writes personally; the agent only reviews |
 | Cap | A Cloud Run max-instance limit or per-user daily limit that bounds cost |
+| ECS | Entity Component System, Bevy's model: entities are IDs, components are plain data on them, systems are functions that query components |
+| Plugin (Bevy) | A struct that adds systems and resources to an `App`; scenes are plugins (`CubeScenePlugin`) |
+| Value crate | The cube that stands for a Rust value in a scene (`scenes::ValueCrate`, `docs/05` §10) |

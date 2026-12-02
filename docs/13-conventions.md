@@ -17,13 +17,14 @@ rustacean-3d/
 │   └── openapi.yaml           HTTP contract (authoritative, docs/10)
 ├── crates/
 │   ├── app/                   Leptos UI (library)
-│   └── server/                Axum main (binary)
+│   ├── server/                Axum main (binary)
+│   └── scenes/                Bevy scenes (library + `cargo run -p scenes` viewer)
 ├── docs/                      specs, ADRs, status
 ├── scripts/
 │   └── deploy-app.sh          build on Cloud Build, deploy, check caps and /healthz
 └── .agents/                   rules, skills, agents (anycrew)
 ```
-Crates `scenes`, `quiz`, `content`, `runner`, `stt` and `xtask` are added under `crates/` by the
+Crates `quiz`, `content`, `runner`, `stt` and `xtask` are added under `crates/` by the
 spec that first needs them (docs/05 §9).
 
 ## 2. Layers and allowed imports

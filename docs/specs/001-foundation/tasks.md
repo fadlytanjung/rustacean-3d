@@ -32,7 +32,14 @@
 
 ## Slice 3 — Bevy spike
 
-- [ ] **T001-08** **By hand** `crates/scenes` with a minimal Bevy app that draws one cube; read Book ch. 5 (structs) and the Bevy quick start first. (AC-001-5)
+- [x] **T001-08** **By hand** `crates/scenes` with a minimal Bevy app that draws one cube; read Book ch. 5 (structs) and the Bevy quick start first. (AC-001-5)
+  - Deviation (2026-12-03): written by the agent at the builder's request, as T001-01 and T001-03; the builder
+    explains it back before merge (P10). Done before T001-07 was ticked because slice 3 depends only on slice 1
+    and the first deploy was still building.
+  - Evidence (2026-12-03): `scenes::tests::cube_scene_spawns_one_crate_one_light_one_camera` (fails when a second
+    crate is spawned); `cargo run -p scenes` opens a window on the Apple M4 GPU with no warnings or errors in 10 s.
+    The camera uses `Tonemapping::AcesFitted` because the default needs lookup tables (`tonemapping_luts`) that
+    add WASM size. A screenshot was not possible from the agent's terminal (no screen-recording permission).
 - [ ] **T001-09** Ownership move scene: two arms, one crate, Play tween, fade of `s1`. (AC-001-5)
 - [ ] **T001-10** `cargo xtask build-scenes`: wasm-bindgen, wasm-opt -Oz, Brotli. (AC-001-6)
 - [ ] **T001-11** **TDD** `cargo xtask size-check` fails over 8 MB: test `xtask::size::over_budget_fails`. (AC-001-6)

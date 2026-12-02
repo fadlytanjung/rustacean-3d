@@ -6,7 +6,7 @@
 ## 1. Layers
 | Layer | What | Runs | Gate? | Location |
 |---|---|---|---|---|
-| Unit | Pure functions and modules; Leptos components rendered to HTML with `to_html()` (first: `app::tests::app_renders_title_and_counter_at_zero`) | every check command | ✔ | `#[cfg(test)] mod tests` next to the code |
+| Unit | Pure functions and modules; Leptos components rendered to HTML with `to_html()` (first: `app::tests::app_renders_title_and_counter_at_zero`); Bevy systems run headless in an `App` with only the resources they need, then queried (first: `scenes::tests::cube_scene_spawns_one_crate_one_light_one_camera`) | every check command | ✔ | `#[cfg(test)] mod tests` next to the code |
 | Integration | HTTP routes called in-process with `tower::ServiceExt::oneshot` on `server::router()`, no socket: `server::tests::healthz_ok`, `server::tests::root_serves_rendered_app_with_hydration_script` | every check command | ✔ | `#[cfg(test)]` in the crate, or `crates/<crate>/tests/` |
 | Scenario / E2E | Browser flows | not chosen yet; decided by spec 003 | — | — |
 | Contract | Routes match `contracts/openapi.yaml` | not built yet (gap in docs/20) | planned ✔ | — |

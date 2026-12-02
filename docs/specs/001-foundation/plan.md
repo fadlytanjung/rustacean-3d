@@ -23,7 +23,7 @@ Run. Then the spike, which is the biggest risk in the project.
 ## Slice 3 — Bevy spike (proves: ADR-003)
 | # | Change | File(s) | Depends on |
 |---|---|---|---|
-| 7 | `scenes` crate with minimal Bevy features (`bevy_render`, `bevy_pbr`, `bevy_text`, `webgl2`, `webgpu`) | `crates/scenes/` | 1 |
+| 7 | `scenes` crate with minimal Bevy features: native set in T001-08 (`std`, `async_executor`, `multi_threaded`, `bevy_log`, `bevy_asset`, `bevy_window`, `bevy_winit`, `bevy_render`, `bevy_core_pipeline`, `bevy_pbr`, `bevy_mesh`, `bevy_camera`, `bevy_light`, `bevy_color`); `webgl2`/`webgpu` added for the WASM build (T001-10), `bevy_text` when a scene needs labels | `crates/scenes/` | 1 |
 | 8 | Ownership move scene: two arms, one crate, Play button, tween | `crates/scenes/src/ownership.rs` | 7 |
 | 9 | Build to WASM with wasm-bindgen; wasm-opt -Oz; Brotli | `xtask` `build-scenes` | 8 |
 | 10 | Spike page mounts the canvas from Leptos | `crates/app/src/spike.rs` | 2, 9 |
@@ -46,7 +46,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | axum | 0.8 | HTTP server |
 | tokio | 1 | Async runtime |
 | tower (dev only, feature `util`) | 0.5 | Route tests call the router with `oneshot`, no socket |
-| bevy | 0.20 (minimal features) | Spike (ADR-003) |
+| bevy | 0.20 (0.20.1 locked), `default-features = false`, features as in slice 3 row 7 | Spike (ADR-003) |
 | wasm-bindgen | 0.2 (cargo-leptos uses the version in `Cargo.lock`) | WASM glue |
 | tracing, tracing-subscriber (feature `env-filter`) | 0.1, 0.3 | Logs to stdout, level from `RUST_LOG` |
 | tower-http (feature `trace`) | 0.6 | One log line per request (`TraceLayer`) |
