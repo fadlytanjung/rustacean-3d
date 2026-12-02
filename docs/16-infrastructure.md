@@ -16,7 +16,10 @@
   - Debian 13 for both build and runtime: the prebuilt `wasm-bindgen` that cargo-leptos downloads
     needs glibc 2.38 or newer, and Debian 12 has 2.36 (found in T001-05).
   - Cloud Run runs `linux/amd64`. On an Apple-silicon Mac, `docker build` makes an `arm64` image
-    that is only good for local checks; the deployed image is built for `linux/amd64` (T001-07).
+    that is only good for local checks. The deployed image is built for `linux/amd64` on Cloud Build
+    by `scripts/deploy-app.sh` (machine `e2-standard-2` by default, the builder's cost choice;
+    override with `BUILD_MACHINE`). Cloud Build keeps no layer cache yet, so every deploy is a full
+    build (gap in docs/20).
 - Always build `server` and the browser bundle together with `cargo leptos`. A plain `cargo build`
   gives a server whose HTML does not match the bundle: cargo-leptos sets `LEPTOS_OUTPUT_NAME` at
   compile time and, in dev builds, `--cfg erase_components`. Seen in T001-04: the page asked for

@@ -17,7 +17,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | # | Change | File(s) | Depends on |
 |---|---|---|---|
 | 5 | Multi-stage Dockerfile with cargo-chef, distroless runtime | `Dockerfile` | slice 1 |
-| 6 | Deploy script with caps from `docs/16` §5 | `scripts/deploy-app.sh` | 5 |
+| 6 | Deploy script with caps from `docs/16` §5: builds the amd64 image on Cloud Build, deploys, then checks the caps and `/healthz` | `scripts/deploy-app.sh` | 5 |
 **Done when:** AC-001-3 and AC-001-4 pass.
 
 ## Slice 3 — Bevy spike (proves: ADR-003)

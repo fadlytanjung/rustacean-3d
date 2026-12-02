@@ -19,6 +19,8 @@ rustacean-3d/
 │   ├── app/                   Leptos UI (library)
 │   └── server/                Axum main (binary)
 ├── docs/                      specs, ADRs, status
+├── scripts/
+│   └── deploy-app.sh          build on Cloud Build, deploy, check caps and /healthz
 └── .agents/                   rules, skills, agents (anycrew)
 ```
 Crates `scenes`, `quiz`, `content`, `runner`, `stt` and `xtask` are added under `crates/` by the

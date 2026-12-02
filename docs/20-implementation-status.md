@@ -23,6 +23,7 @@ _Last updated: 2026-12-03 — T001-06 GCP setup._
 - No automated layer check: imports are only checked in review (docs/13 §2).
 - Coverage floors in docs/15 are not enforced: no coverage tool in the check command yet.
 - No contract test: nothing checks the routes against `contracts/openapi.yaml`.
+- Cloud Build keeps no layer cache: every deploy rebuilds all dependencies (docs/16 §2).
 - The check command never compiles the browser build (`app` with `hydrate`). Clippy on it was run by
   hand for T001-04; CI (T001-14) should add it.
 - Product name is open (`01` §9). Region decided: `asia-southeast1`.
