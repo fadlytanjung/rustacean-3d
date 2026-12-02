@@ -5,7 +5,7 @@
 > named) → **Deployed** · **Partial** (built without a test that would catch a regression) ·
 > **Cut** (deliberately dropped, with reason).
 
-_Last updated: 2026-12-02 — initialised by anycrew._
+_Last updated: 2026-12-02 — T001-01 workspace._
 
 ## Components
 
@@ -13,7 +13,7 @@ _Last updated: 2026-12-02 — initialised by anycrew._
 |---|---|---|---|
 | Repository, docs skeleton, agent guide | — | Built | `anycrew init`, preset `rust-leptos-bevy` |
 | Docs: constitution, 01–05, 09, 16, 19, ADR-001 to 010 | — | Built | From the SDD review doc, 2026-12-02 |
-| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | Specified | |
+| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | In progress | T001-01 done: workspace `app` + `server`, edition 2024, shared clippy lints. No tests yet. |
 | Content pipeline, lesson player, auth, quiz + progress, guardrails | 002–004, 006, 009 | Not specified | M1 |
 
 ## Gaps

@@ -1,0 +1,12 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.lints.clippy]
+# docs/13 §4: no unwrap() or expect() outside tests and main start-up.
+unwrap_used = "warn"
+expect_used = "warn"
