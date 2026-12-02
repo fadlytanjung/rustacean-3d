@@ -84,4 +84,4 @@ quizzes, for the builder alone.
 | Question | Owner | Needed by |
 |---|---|---|
 | Final product name | Fadly | Before public launch |
-| GCP region (Singapore asia-southeast1 or Jakarta asia-southeast2) | Fadly | Spec 001 deploy task |
+| ~~GCP region~~ Decided 2026-12-02: `asia-southeast1` (Singapore) | Fadly | Spec 001 deploy task |

@@ -62,5 +62,5 @@ Run. Then the spike, which is the biggest risk in the project.
 | P11 | ✔ no JS yet |
 
 ## Risks and open questions
-- Region: asia-southeast1 or asia-southeast2 (needed by task T001-07).
+- ~~Region~~ Decided 2026-12-02: `asia-southeast1` (docs/05 §7).
 - Bevy minimal feature set may need tuning to hit the size budget.

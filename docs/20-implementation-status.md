@@ -25,4 +25,4 @@ _Last updated: 2026-12-02 — T001-04, slice 1 done._
 - No contract test: nothing checks the routes against `contracts/openapi.yaml`.
 - The check command never compiles the browser build (`app` with `hydrate`). Clippy on it was run by
   hand for T001-04; CI (T001-14) should add it.
-- Region and product name are open (`01` §9).
+- Product name is open (`01` §9). Region decided: `asia-southeast1`.

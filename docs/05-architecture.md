@@ -97,7 +97,8 @@ adapters in `server::adapters` (Firestore, HTTP runner, Playground runner, fakes
 
 ## 7. Regions, residency and environments
 One GCP project, one environment (production), one region for Cloud Run, Firestore and the bucket.
-Region: asia-southeast1 or asia-southeast2 (open, see `01` §9). Previews are Cloud Run revisions
+Region: `asia-southeast1` (Singapore), decided by the builder on 2026-12-02. It is configuration
+(`REGION`, docs/16 §4), never a literal in code. Previews are Cloud Run revisions
 deployed with `--tag pr-N --no-traffic`.
 
 ## 8. Constitution check

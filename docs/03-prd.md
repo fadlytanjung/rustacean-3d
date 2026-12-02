@@ -89,5 +89,5 @@ answer feedback.
 
 ## 9. Open questions
 - Product name (placeholder: rustacean-3d).
-- GCP region: asia-southeast1 or asia-southeast2.
+- ~~GCP region~~ Decided 2026-12-02: `asia-southeast1` (Singapore), see `05` §7.
 - Reuse Brown University's mdbook-quiz question bank? Only if its licence clearly allows it.

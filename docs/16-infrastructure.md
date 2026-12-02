@@ -32,6 +32,7 @@ GitHub Actions with Workload Identity Federation (no JSON keys):
 | `LEPTOS_SITE_ROOT` | Folder holding the browser bundle (`pkg/`) | `.`; cargo-leptos sets `target/site` | no |
 | `LEPTOS_ENV` | `DEV` or `PROD` | `DEV`; the container sets `PROD` | no |
 | `RUST_LOG` | Log filter (`tracing-subscriber` syntax) | `info` | no |
+| `REGION` | GCP region for every service, the registry and Firestore (deploy scripts only) | `asia-southeast1` | no |
 | `GCP_PROJECT` | Project id | — | no |
 | `FIRESTORE_DATABASE` | Database id | `(default)` | no |
 | `ASSETS_BASE_URL` | Public bucket URL | — | no |
