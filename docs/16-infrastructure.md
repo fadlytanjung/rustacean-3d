@@ -7,8 +7,16 @@
 | Production (GCP, one project) | The only deployed environment | Previews are tagged revisions with no traffic |
 
 ## 2. Build
-- `app`: `cargo leptos build --release` in a multi-stage Dockerfile with cargo-chef caching;
+- `app`: `cargo leptos build --release` in a multi-stage `Dockerfile` with cargo-chef caching;
   final image distroless.
+  - Stages: `chef` (toolchain from `rust-toolchain.toml`, cargo-chef, cargo-leptos), `planner`
+    (dependency recipe), `builder` (dependencies cooked for the server and for WebAssembly, then
+    `cargo leptos build --release`), runtime `gcr.io/distroless/cc-debian13:nonroot` with the
+    `server` binary and `site/`, running as a non-root user with no shell.
+  - Debian 13 for both build and runtime: the prebuilt `wasm-bindgen` that cargo-leptos downloads
+    needs glibc 2.38 or newer, and Debian 12 has 2.36 (found in T001-05).
+  - Cloud Run runs `linux/amd64`. On an Apple-silicon Mac, `docker build` makes an `arm64` image
+    that is only good for local checks; the deployed image is built for `linux/amd64` (T001-07).
 - Always build `server` and the browser bundle together with `cargo leptos`. A plain `cargo build`
   gives a server whose HTML does not match the bundle: cargo-leptos sets `LEPTOS_OUTPUT_NAME` at
   compile time and, in dev builds, `--cfg erase_components`. Seen in T001-04: the page asked for

@@ -1,0 +1,14 @@
+# Only the Rust sources go into the build context.
+target
+.git
+.env
+.claude
+.agents
+.anycrew
+.codex
+.cursor
+.opencode
+.github
+docs
+contracts
+*.md

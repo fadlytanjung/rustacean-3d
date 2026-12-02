@@ -17,7 +17,14 @@
 
 ## Slice 2 — Cloud Run
 
-- [ ] **T001-05** Multi-stage `Dockerfile` (cargo-chef, distroless). (AC-001-3)
+- [x] **T001-05** Multi-stage `Dockerfile` (cargo-chef, distroless). (AC-001-3)
+  - Evidence (2026-12-02, Docker 29.6.2, native arm64 build on the builder's Mac): image 64.1 MB, cold
+    build about 8 min. Container on port 8080: `/healthz` gives `ok`; release WASM served (117,015 bytes);
+    headless Chrome hydrates and the counter reaches 3 with no console errors; logs are plain text and a
+    `?code=` query was not logged; runs as uid 65532 with no shell. The final build step recompiles only
+    the workspace crates and the Leptos crates that read `LEPTOS_*` at compile time; other dependencies
+    come from the cooked layer. Also pinned `rust-toolchain.toml` to 1.100.1 to match the image.
+    The `linux/amd64` image for Cloud Run is built in T001-07.
 - [ ] **T001-06** Create the GCP project, Artifact Registry repo, and enable Cloud Run. Manual, recorded in `docs/16` §8. (AC-001-3)
 - [ ] **T001-07** `scripts/deploy-app.sh` with min 0, max 3, concurrency 80, 1 vCPU, 512 MiB; deploy and check. (AC-001-3, AC-001-4)
 

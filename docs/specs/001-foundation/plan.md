@@ -51,6 +51,8 @@ Run. Then the spike, which is the biggest risk in the project.
 | tracing, tracing-subscriber (feature `env-filter`) | 0.1, 0.3 | Logs to stdout, level from `RUST_LOG` |
 | tower-http (feature `trace`) | 0.6 | One log line per request (`TraceLayer`) |
 | console_error_panic_hook | 0.1 | Readable Rust panics in the browser console (hydrate only) |
+| Build tools in the image: cargo-chef, cargo-leptos | 0.1.78, 0.3.13 (pinned in `Dockerfile`) | Dependency caching; the Leptos build |
+| Base images: `rust:1.100.1-trixie`, `gcr.io/distroless/cc-debian13:nonroot` | pinned tags | Build stage; runtime with no shell, not root |
 
 ## Constitution check
 | Principle | ✔ / conflict and how resolved |

@@ -9,7 +9,9 @@ rustacean-3d/
 ├── AGENTS.md                  agent guide (read first)
 ├── Cargo.toml                 workspace: members, edition, shared lints, cargo-leptos settings
 ├── Cargo.lock                 committed; pins every dependency
-├── rust-toolchain.toml        stable toolchain + wasm32 target
+├── rust-toolchain.toml        pinned Rust version + wasm32 target
+├── Dockerfile                 `app` image: cargo-chef, cargo-leptos, distroless (docs/16 §2)
+├── .dockerignore              keeps docs, git and agent folders out of the image build
 ├── clippy.toml                lets tests use unwrap()/expect()
 ├── contracts/
 │   └── openapi.yaml           HTTP contract (authoritative, docs/10)
@@ -41,6 +43,9 @@ layer check runs in the check command yet (gap in docs/20).
 ## 4. Language conventions
 ### Backend
 - Rust stable, edition 2024, one Cargo workspace; `cargo fmt` and `cargo clippy -D warnings` clean.
+- The Rust version is pinned in `rust-toolchain.toml` so local builds, CI and the image agree; a new
+  Rust release cannot break the build with new lints. Bump it on purpose, together with
+  `RUST_VERSION` in the `Dockerfile`.
 - Crates: `app` (Leptos UI, shared SSR/hydrate), `server` (Axum main), `scenes` (Bevy), `quiz` (pure logic, no I/O), `content` (lesson loaders), `runner`, `stt`, `xtask`.
 - Every crate inherits the workspace settings: `edition.workspace = true`, `publish.workspace = true` and `[lints] workspace = true`.
 - Pure logic lives in crates with no I/O; Firestore, HTTP and GCP access sit behind traits in `server` adapters.
