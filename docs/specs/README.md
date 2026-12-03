@@ -7,7 +7,7 @@ criteria) → **`plan.md`** (how, which files) → **`tasks.md`** (ordered, test
 
 | # | Spec | Priority | Depends on | Status |
 |---|---|---|---|---|
-| [001](001-foundation/spec.md) | Foundation: workspace, Leptos + Axum on Cloud Run, Bevy spike | P0 | — | Ready for review |
+| [001](001-foundation/spec.md) | Foundation: workspace, Leptos + Axum on Cloud Run, Bevy spike | P0 | — | Built; deploy waits for the builder's go |
 | 002 | Content pipeline: lesson format, `xtask build-content`, rustc checks, narration | P0 | 001 | Not written |
 | 003 | Lesson player: chapter map, lesson page, scene loading, captions | P0 | 001, 002 | Not written |
 | 006 | Auth: GitHub sign-in, encrypted cookie | P0 | 001 | Not written |

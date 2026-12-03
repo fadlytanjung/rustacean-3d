@@ -132,4 +132,8 @@
 
 ## Close
 
-- [ ] **T001-99** Update `docs/20-implementation-status.md` (name the suite that covers each AC).
+- [x] **T001-99** Update `docs/20-implementation-status.md` (name the suite that covers each AC).
+  - Evidence (2026-12-03): docs/20 has one row per spec 001 component with its status and a table
+    mapping AC-001-1 to AC-001-10 to the tests, scripts, measurements and decisions that cover them;
+    every test named there exists in `cargo nextest list --workspace`. New gaps: no automated browser
+    test, the deploy checks run outside CI, the measurement scripts are not in the repository.

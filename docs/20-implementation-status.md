@@ -5,7 +5,7 @@
 > named) → **Deployed** · **Partial** (built without a test that would catch a regression) ·
 > **Cut** (deliberately dropped, with reason).
 
-_Last updated: 2026-12-03 — T001-14 CI passes on pull request #1._
+_Last updated: 2026-12-03 — T001-99: spec 001 done locally; each AC mapped to its suite._
 
 ## Components
 
@@ -13,8 +13,31 @@ _Last updated: 2026-12-03 — T001-14 CI passes on pull request #1._
 |---|---|---|---|
 | Repository, docs skeleton, agent guide | — | Built | `anycrew init`, preset `rust-leptos-bevy` |
 | Docs: constitution, 01–05, 09, 16, 19, ADR-001 to 010 | — | Built | From the SDD review doc, 2026-12-02 |
-| Workspace, hello page, Cloud Run deploy, Bevy spike | 001 | In progress | Slice 1 done (T001-01 to T001-04): AC-001-1 by `server::tests::root_serves_rendered_app_with_hydration_script`, `app::tests::app_renders_title_and_counter_at_zero` and a recorded browser check; AC-001-2 by `server::tests::health_ok`. Request logs built. T001-05: `Dockerfile` builds and runs locally (arm64, 64.1 MB). T001-06: registry repo in shared project `cloud-hack2skill` (docs/16 §8). T001-07: hello page Deployed on Cloud Run `rustacean-app` (`asia-southeast1`), caps and `/health` checked by `scripts/check-app.sh` (AC-001-3, AC-001-4). T001-08/09: `scenes` crate runs the ownership move scene natively, Space to play (`scenes::ownership::tests`, AC-001-5 scene part). T001-10: `cargo xtask build-scenes` builds WebGL2 and WebGPU modules, 2.80 MB and 2.33 MB with Brotli (docs/02 §Spikes). T001-11: `cargo xtask size-check` fails at or over 8,000,000 B (`xtask` `size::tests`, AC-001-6). T001-12: `/spike/ownership` starts the scene from Rust on WebGPU or WebGL2 and Play moves the crate (`app` `spike::tests`, `server::tests::spike_route_serves_the_scene_page`, recorded browser check; AC-001-5). T001-13: the image builds the scene modules and `/spike/ownership` is Deployed (revision `rustacean-app-00003-ldc`; `check-app.sh` checks both modules); interactive in 0.7–1.3 s at 60 fps on WebGPU and WebGL2, 1.5 s on a Cloud Run cold start (docs/02 §Spikes, AC-001-7). T001-15: scene art direction in docs/12 §7 and the `scene-design` skill (docs only). T001-16: the ownership scene rebuilt to docs/12 §7 (`scenes::ownership::tests`, 20 tests, AC-001-5 and AC-001-10 by name); 2.88 MB WebGL2 and 2.41 MB WebGPU with Brotli; 60 fps and the same look on both renderers in a local browser check; not yet deployed. T001-17: re-measured on a local release build with network throttling, no regression against T001-13 (docs/02 §Spikes, AC-001-6, AC-001-7); the builder approved the screenshots (AC-001-10) and accepted ADR-003, Bevy (AC-001-8). T001-14: `.github/workflows/ci.yml` written (jobs `check` and `wasm`, docs/16 §3) and its commands checked locally, including a Linux cross-check; it passed on pull request #1 in the public repository `fadlytanjung/rustacean-3d` (run `47067534631`, AC-001-9). Next: T001-99; spec 001 is deployed once it is complete locally (docs/16 §5). |
+| Workspace, hello page `/`, `/health`, request logs (`app`, `server`) | 001 | Deployed | Cloud Run `rustacean-app`, `asia-southeast1`, revision `rustacean-app-00003-ldc` (T001-07, T001-13). Tests: `app::tests`, `server::tests`. |
+| Container image and deploy scripts | 001 | Deployed | `Dockerfile` (cargo-chef, distroless, builds the scene modules), `scripts/deploy-app.sh` (Cloud Build on `e2-highcpu-8`), `scripts/check-app.sh` (caps, `/health`, both scene modules). Used for every deploy since T001-07. |
+| Ownership scene (`scenes`) | 001 | Built | Rebuilt to the art direction (docs/12 §7) in T001-16; `scenes::ownership::tests`, 20 tests. 2.41 MB WebGPU and 2.88 MB WebGL2 with Brotli. The deployed revision still runs the T001-13 scene. |
+| Spike page `/spike/ownership` | 001 | Deployed (T001-13 scene) | Starts the scene from Rust on WebGPU or WebGL2. Tests: `app::spike::tests`, `server::tests::spike_route_serves_the_scene_page`; the scene in the browser by recorded checks (T001-12, T001-16). Its text for the rebuilt scene is Built, not deployed. |
+| Scene build and size budget (`xtask`) | 001 | Built | `cargo xtask build-scenes`, `cargo xtask size-check`; `xtask` `size::tests`, 5 tests. Runs in the image build and in CI job `wasm`. |
+| CI (`.github/workflows/ci.yml`) | 001 | Built | Jobs `check` and `wasm` on every pull request (docs/16 §3); passed on pull request #1, run `47067534631`. Repository public at `fadlytanjung/rustacean-3d`. |
 | Content pipeline, lesson player, auth, quiz + progress, guardrails | 002–004, 006, 009 | Not specified | M1 |
+
+## Spec 001: acceptance criteria and what covers them
+
+All tasks of spec 001 are done locally (T001-99, 2026-12-03). The changes since T001-13 reach Cloud
+Run with the spec's deploy, which waits for the builder's go (docs/16 §5).
+
+| AC | Covered by | Kind |
+|---|---|---|
+| AC-001-1 page rendered on the server and hydrated | `server::tests::root_serves_rendered_app_with_hydration_script`, `app::tests::app_renders_title_and_counter_at_zero`; the counter working after hydration by a recorded browser check (T001-04) | tests, manual check |
+| AC-001-2 `GET /health` returns `ok` | `server::tests::health_ok` | test |
+| AC-001-3 public URL serves the page and `/health` | `scripts/check-app.sh` against the live service (T001-07, T001-13) | script after each deploy |
+| AC-001-4 min 0, max 3, concurrency 80, 1 vCPU, 512 MiB | `scripts/check-app.sh` reads the caps back at service and revision level | script after each deploy |
+| AC-001-5 crate moves from `s1` to `s2`, `s1` turns into a grey ghost | `scenes::ownership::tests::test_ac001_5_crate_waits_on_s1_until_play`, `scenes::ownership::tests::test_ac001_5_play_moves_crate_to_s2_and_s1_becomes_a_ghost`; the page by `app::spike::tests::spike_page_renders_canvas_code_labels_and_play` and `server::tests::spike_route_serves_the_scene_page`; in the browser by recorded checks (T001-12, T001-16) | tests, manual check |
+| AC-001-6 scene under 8 MB after wasm-opt and Brotli | `xtask` `size::tests` (below, at and over the budget); CI job `wasm` builds both modules and runs `size-check` on every pull request | tests, CI gate |
+| AC-001-7 interactive under 3 s at 60 fps | Scripted Playwright measurement, docs/02 §Spikes: deployed page (T001-13), local release build with throttling (T001-17) | measurement |
+| AC-001-8 measurements recorded, ADR-003 decided | docs/02 §Spikes; ADR-003 Accepted, 2026-12-03 | builder's decision |
+| AC-001-9 CI gates on every pull request | `.github/workflows/ci.yml`; pull request #1, run `47067534631` | CI run |
+| AC-001-10 art direction on WebGPU and WebGL2, screenshots approved | `scenes::ownership::tests::test_ac001_10_straps_take_the_new_owners_colour`, the motion-rule tests in `scenes::ownership::tests`, `scenes::ownership::tests::scene_has_one_directional_light_for_webgl2`; screenshots approved by the builder (`docs/assets/t001-16-ownership-*.png`) | tests, builder's review |
 
 ## Gaps
 
@@ -29,6 +52,11 @@ _Last updated: 2026-12-03 — T001-14 CI passes on pull request #1._
   only CI job `wasm` does (T001-14). Locally they are checked by hand, as for T001-04, T001-10, T001-12
   and T001-16.
 - The spike page lacks reduced motion and captions (NFR-003, docs/11 §4); spec 003 owns them.
+- No automated browser test: hydration (AC-001-1) and the scene starting in the page (AC-001-5) are
+  recorded manual checks. The browser test layer is chosen by spec 003 (docs/15 §1).
+- AC-001-3 and AC-001-4 are checked by `scripts/check-app.sh` after a deploy, not in CI.
+- The measurement and screenshot scripts behind AC-001-7 and AC-001-10 are not in the repository
+  (throwaway Playwright scripts, docs/02 §Spikes); a re-measure starts by rewriting them. No task.
 - The app bundle (`/pkg/rustacean-3d.wasm`, 450 KB) is served uncompressed; cargo-leptos `--precompress`
   would add Brotli copies (docs/02 §Spikes, T001-13). No task yet.
 - Product name is open (`01` §9). Region decided: `asia-southeast1`.

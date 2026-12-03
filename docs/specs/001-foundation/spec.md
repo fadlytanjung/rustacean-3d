@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Ready for review |
+| **Status** | Built, all tasks done locally (2026-12-03); deploy waits for the builder's go (`docs/16` §5) |
 | **Priority** | P0 |
 | **Owner** | Fadly |
 | **Depends on** | — |
