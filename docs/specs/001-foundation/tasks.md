@@ -109,7 +109,12 @@
     edge). 60 fps playing on both at pixel ratio 2, worst frame 17.7 ms, three plays each; no console
     errors or warnings. Clippy clean for `scenes` on wasm32 (`webgl2`, `webgpu`) and `app` with
     `hydrate`. The builder's approval of the screenshots (AC-001-10) is part of T001-17.
-- [ ] **T001-17** Re-measure on the deployed page (size, load time, fps, both renderers; the deploy needs the builder's go), screenshots for the builder, record in `docs/02` §Spikes; builder sets ADR-003. (AC-001-6, AC-001-7, AC-001-8, AC-001-10)
+- [x] **T001-17** Re-measure locally on a release build (size, load time with Chrome network throttling at the speeds used in T001-13, fps, both renderers), screenshots for the builder, record in `docs/02` §Spikes; builder sets ADR-003. No deploy: spec 001 is deployed once it is complete locally (`docs/16` §5). (AC-001-6, AC-001-7, AC-001-8, AC-001-10)
+  - Evidence (2026-12-03, release build of `dd8c387` on the builder's Mac, Chrome 158, same script as
+    T001-13): interactive in 884 ms (WebGPU) and 984 ms (WebGL2) at 150 Mbit/s, 1,656 and 1,872 ms at
+    25 Mbit/s, 3,108 and 3,543 ms at 10 Mbit/s (medians of 3); within −130 to +106 ms of T001-13. 60 fps
+    idle and playing on both renderers. Table in `docs/02` §Spikes. The builder approved the screenshots
+    (`docs/assets/t001-16-ownership-*.png`, AC-001-10) and accepted ADR-003 (Bevy), AC-001-8.
 
 ## Slice 4 — CI
 

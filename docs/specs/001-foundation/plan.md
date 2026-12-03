@@ -31,7 +31,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | 12 | Image builds the scene modules (`build-scenes`, then `size-check`, before `cargo leptos build`) so the deployed spike page can be measured; `check-app.sh` checks both modules are served (builder's choice, 2026-12-03) | `Dockerfile`, `.dockerignore`, `scripts/check-app.sh` | 10, 11 |
 | 13 | Art direction for every scene, style "soft studio toy" (builder's choice, 2026-12-03): palette, materials, light rig, camera, post-processing, motion rules named after Bevy's easing curves, what works on WebGL2, size cost per feature; a project skill `scene-design` pinned to Bevy 0.20.1 that applies it | `docs/12-design-system.md` §7, `.agents/skills/scene-design/`, `.claude/skills/scene-design/` | 12 |
 | 14 | Ownership scene rebuilt to the art direction: arms built from primitives that hand the crate over, `s1` left as a grey ghost, light rig, HDR, bloom, fog, anti-aliasing; motion curves are pure functions tested with injected time | `crates/scenes/src/ownership.rs`, `crates/scenes/Cargo.toml` | 13 |
-| 15 | Re-measure on the deployed page (size, load time, fps, both renderers), screenshots for the builder, ADR-003 decided | `docs/02-research.md`, `docs/adr/ADR-003-3d-engine.md` | 14 |
+| 15 | Re-measure locally on a release build (size, throttled load time, fps, both renderers), screenshots for the builder, ADR-003 decided; the deploy waits for the end of the spec (`docs/16` §5) | `docs/02-research.md`, `docs/adr/ADR-003-3d-engine.md` | 14 |
 **Done when:** AC-001-5 to AC-001-8 and AC-001-10 recorded.
 
 ## Slice 4 — CI (proves: gates)

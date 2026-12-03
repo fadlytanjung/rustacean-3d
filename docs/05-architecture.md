@@ -25,8 +25,8 @@ flowchart LR
 | Cloud Storage bucket | Narration (Opus), caption timings, scene WASM, lesson manifests | GCP, public, immutable hashed names | — |
 | `xtask` | Build content: rustc checks, TTS (Kokoro via ort), caption alignment, upload | Builder's Mac and CI | Cloud Storage |
 
-JavaScript dependencies (constitution P11): CodeMirror 6 only. three.js is added only if ADR-003
-falls back.
+JavaScript dependencies (constitution P11): CodeMirror 6 only. ADR-003 accepted Bevy on
+2026-12-03, so three.js is not used.
 
 One-line JS bindings (constitution P11):
 

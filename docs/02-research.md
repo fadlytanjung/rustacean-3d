@@ -100,8 +100,41 @@ Findings:
    ([What's new in Lighthouse 10](https://developer.chrome.com/blog/lighthouse-10-0)), and its TTI
    measures a quiet main thread, not when a canvas scene draws. NFR-001's check is the script above.
 
+### Rebuilt ownership scene, re-measured locally (spec 001, T001-17), measured 2026-12-03
+The scene rebuilt to the art direction (`12` §7, T001-16, commit `dd8c387`), served on the builder's
+Mac by a release build (`cargo leptos serve --release`), not deployed (`16` §5). Same script, browser
+and definitions as T001-13 above, except that "playing" now counts frames over the 3 s move.
+Chrome DevTools network emulation adds 40 ms latency at every speed; 150 Mbit/s stands in for the
+builder's broadband (140–170 Mbit/s measured in T001-13). Headless, pixel ratio 1, canvas 960 × 540,
+unless stated. The local server sends the same bytes as Cloud Run: scene module with Brotli, app
+bundle uncompressed.
+
+| Runs | Renderer | n | Ready, median | TTI, median (worst) | T001-13 TTI, median | fps idle / playing | Worst frame |
+|---|---|---|---|---|---|---|---|
+| 150 Mbit/s | WebGPU | 3 | 483 ms | 884 ms (940) | 1,089 ms (unthrottled) | 60 / 60 | 16.8 ms |
+| 150 Mbit/s | WebGL2 | 3 | 511 ms | 984 ms (987) | 926 ms (unthrottled) | 60 / 60 | 16.8 ms |
+| 150 Mbit/s, window, pixel ratio 2 (canvas 1920 × 1080) | WebGPU | 1 | 489 ms | 1,207 ms | 817 ms | 60 / 60 | 17.7 ms |
+| 150 Mbit/s, window, pixel ratio 2 (canvas 1920 × 1080) | WebGL2 | 1 | 520 ms | 1,290 ms | 1,190 ms | 60 / 60 | 17.7 ms |
+| 25 Mbit/s | WebGPU | 3 | 1,248 ms | 1,656 ms (1,683) | 1,639 ms | 60 / 60 | 16.8 ms |
+| 25 Mbit/s | WebGL2 | 3 | 1,395 ms | 1,872 ms (1,876) | 1,766 ms | 60 / 60 | 16.8 ms |
+| 10 Mbit/s | WebGPU | 3 | 2,702 ms | 3,108 ms (3,142) | 3,238 ms | 60 / 60 | 16.8 ms |
+| 10 Mbit/s | WebGL2 | 3 | 3,074 ms | 3,543 ms (3,554) | 3,480 ms | 60 / 60 | 16.8 ms |
+
+Transfers (150 Mbit/s run): scene module 2,407,443 B (WebGPU) or 2,880,364 B (WebGL2) with Brotli,
+194–216 ms; app bundle `/pkg/rustacean-3d.wasm` 450,646 B uncompressed, 71 ms; HTML 44–45 ms.
+
+Findings:
+1. The visual pass costs 72–79 KB with Brotli (`12` §7.9) and changes load time by about as much as
+   run-to-run noise: at the throttled speeds TTI moved by −130 to +106 ms against T001-13. Interactive
+   in under 1.3 s at broadband speed and under 2 s at 25 Mbit/s; 60 fps idle and playing on both
+   renderers. AC-001-6 and AC-001-7 still pass.
+2. The 10 Mbit/s case still passes 3 s, as in T001-13: the download decides it.
+3. WebGPU and WebGL2 now draw the same image (screenshots and pixel contrast in T001-16): poster,
+   mid-flight, hand-off and end on [WebGPU](assets/t001-16-ownership-webgpu.png) and
+   [WebGL2](assets/t001-16-ownership-webgl2.png).
+
 | Question | Why it needs a prototype | Time box | Owner | Outcome |
 |---|---|---|---|---|
-| Can one Bevy ownership scene ship under 8 MB compressed and be interactive in under 3 s on a MacBook Air? | Bundle size depends on features used, wasm-opt and Brotli; only a build tells | 1 week | Fadly | Size: yes, 2.3–2.8 MB (above). Load time and fps: yes, interactive in 0.7–1.3 s at 60 fps (above). Visual quality: pending (T001-15 to T001-17), then ADR-003 |
+| Can one Bevy ownership scene ship under 8 MB compressed and be interactive in under 3 s on a MacBook Air? | Bundle size depends on features used, wasm-opt and Brotli; only a build tells | 1 week | Fadly | Size: yes, 2.3–2.8 MB (above). Load time and fps: yes, interactive in 0.7–1.3 s at 60 fps (above). Visual quality: scene rebuilt to `12` §7 (T001-16), approved by the builder from screenshots ([WebGPU](assets/t001-16-ownership-webgpu.png), [WebGL2](assets/t001-16-ownership-webgl2.png)); re-measured locally with no regression (above). ADR-003 Accepted (Bevy), 2026-12-03 |
 | Is Kokoro narration quality good enough? | Subjective; needs 3 sample lessons | 2 days | Fadly | Pending (spec 002) |
 | whisper base model accuracy on Rust terms and cold start on Cloud Run | Depends on model size and CPU | 2 days | Fadly | Pending (M2) |

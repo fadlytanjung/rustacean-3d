@@ -68,6 +68,11 @@ GitHub Actions with Workload Identity Federation (no JSON keys):
 | `RUNS_PER_DAY`, `VOICE_SECONDS_PER_DAY` | Per-user limits | 60, 300 | no |
 
 ## 5. Deploy
+When: a spec is built, checked and measured locally first (`cargo leptos serve`; release build and
+Chrome network throttling for load times). It is deployed once its tasks are done locally, with the
+builder's go; not after every task (builder's decision, 2026-12-03). An image build takes about 43
+minutes of Cloud Build (§2).
+
 Caps are set at both levels: `--max` caps the whole service (all revisions together; Cloud Run
 defaults it to 20), `--max-instances` caps each revision. `scripts/check-app.sh` reads both back.
 Cloud Run service names carry a `rustacean-` prefix and every resource the label `app=rustacean-3d`,
