@@ -46,6 +46,7 @@ layer check runs in the check command yet (gap in docs/20).
 | Router factory | `server::router()` returns the routes without binding a socket | route tests run in-process (docs/15 §1) |
 | Ports & adapters | `server::ports` and `server::adapters` (05 §4); not built yet, first port `CodeRunner` in spec 004 | swap external systems for fakes |
 | Policy as configuration | limits as environment variables (docs/16 §4); first used in spec 009 | reviewable rules |
+| Motion as pure functions of time | `scenes::ownership` (`move_progress`, `crate_position`); Bevy systems only apply them; tests drive time with `TimeUpdateStrategy::ManualDuration` | animation tested without a real clock or a GPU (docs/12 §7.8) |
 
 ## 4. Language conventions
 ### Backend

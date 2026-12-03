@@ -86,7 +86,13 @@
     when throttled to 10 Mbit/s. Cold start after 20 min idle (new instance in the logs): HTML 436 ms, TTI 1,534 ms. Throwaway Playwright script; full table in `docs/02` §Spikes.
   - Found: the first two deploys of `bd3d652` failed after the one-hour registry token expired; deploys now
     build on `e2-highcpu-8` (43 min; docs/16 §2). The app bundle is served uncompressed (gap in docs/20).
-- [ ] **T001-15** Art direction for scenes in `docs/12` §7 (soft studio toy) and the `scene-design` skill pinned to Bevy 0.20.1. (AC-001-10)
+- [x] **T001-15** Art direction for scenes in `docs/12` §7 (soft studio toy) and the `scene-design` skill pinned to Bevy 0.20.1. (AC-001-10)
+  - Evidence (2026-12-03): `docs/12` §7 (idea, palette with WCAG contrast computed against the backdrop,
+    shapes, material recipes, light rig, camera, post-processing, motion rules mapped to `EaseFunction`,
+    WebGL2 feature table). Every Bevy name was checked in the 0.20.1 crate source: bloom has a WebGL2 path;
+    SSAO, atmosphere and auto exposure need storage textures or compute, so they are not used;
+    `KhronosPbrNeutral` tonemapping needs no lookup tables. Skill in `.agents/skills/scene-design/` with an
+    identical copy in `.claude/skills/scene-design/`. Docs only: the look is proven by T001-16 and T001-17.
 - [ ] **T001-16** **TDD** Ownership scene rebuilt to the art direction: arms hand the crate over (anticipation, arc, overshoot, settle), `s1` becomes a grey ghost, light rig, HDR, bloom, fog, anti-aliasing; motion curves tested with injected time; AC-001-5 tests stay green. (AC-001-5, AC-001-10)
 - [ ] **T001-17** Re-measure on the deployed page (size, load time, fps, both renderers; the deploy needs the builder's go), screenshots for the builder, record in `docs/02` §Spikes; builder sets ADR-003. (AC-001-6, AC-001-7, AC-001-8, AC-001-10)
 
