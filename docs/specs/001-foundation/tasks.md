@@ -118,12 +118,17 @@
 
 ## Slice 4 — CI
 
-- [ ] **T001-14** `.github/workflows/ci.yml`: fmt, clippy `-D warnings`, nextest, size check. (AC-001-9)
+- [x] **T001-14** `.github/workflows/ci.yml`: fmt, clippy `-D warnings`, nextest, size check. (AC-001-9)
   - Progress (2026-12-03): workflow written, jobs `check` and `wasm` (docs/16 §3). `cargo clippy` for
     `x86_64-unknown-linux-gnu` first failed in `winit` ("The platform you're compiling for is not
     supported by winit"); with Bevy's `x11` feature on Linux the workspace passes (all but `xtask`,
     whose `wasm-opt` builds C++ for the target, so it cannot be cross-checked from the Mac). Every
-    other command passes on the Mac. Not ticked: AC-001-9 needs a run on a pull request.
+    other command passes on the Mac.
+  - Evidence (2026-12-03): the repository is public at `fadlytanjung/rustacean-3d` (builder's choice;
+    history rewritten to the noreply address first, docs/16 §8). Pull request #1, run `47067534631`,
+    first run with no cache: job `check` passed in 14 min 41 s (fmt, clippy, 30 tests passed); job
+    `wasm` passed in 21 min 40 s (three wasm32 clippy runs; scene modules 2,878,548 B WebGL2 and
+    2,404,598 B WebGPU with Brotli built on Linux, 36.0 % and 30.1 % of the budget). AC-001-9.
 
 ## Close
 

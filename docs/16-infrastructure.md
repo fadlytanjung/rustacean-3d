@@ -113,7 +113,8 @@ immutable and hashed, so old revisions keep working.
 5. Estimated monthly cost at 1,000 users: about USD 5 to 15 (see the SDD cost table).
 6. CI minutes: each job stops after 60 minutes, and a new push cancels the run it replaces
    (`concurrency` in `ci.yml`). GitHub-hosted runners are free for public repositories; private ones
-   draw on the account's included minutes.
+   draw on the account's included minutes. The repository is public. The first run, with no cache,
+   took 15 minutes (`check`) and 22 minutes (`wasm`), run `47067534631`, 2026-12-03.
 
 ## 8. Setup record
 What exists in GCP, created by hand (T001-06). Read-only checks first, 2026-12-03.
