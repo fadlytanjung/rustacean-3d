@@ -1,0 +1,7 @@
+[toolchain]
+# Pinned so local builds, CI and the Docker image use the same compiler and lints.
+# Bump on purpose, together with RUST_VERSION in the Dockerfile.
+channel = "1.100.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]

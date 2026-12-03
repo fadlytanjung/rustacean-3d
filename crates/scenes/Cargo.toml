@@ -1,0 +1,30 @@
+[package]
+name = "scenes"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy = { version = "0.20", default-features = false, features = ["std", "async_executor", "multi_threaded", "bevy_log", "bevy_asset", "bevy_window", "bevy_winit", "bevy_render", "bevy_core_pipeline", "bevy_pbr", "bevy_mesh", "bevy_camera", "bevy_light", "bevy_color", "bevy_curve", "bevy_post_process"] }
+
+[features]
+# Browser renderer. Bevy cannot have both in one build (webgpu overrides webgl2), so
+# `cargo xtask build-scenes` builds the scene once per feature.
+webgl2 = ["bevy/webgl2"]
+webgpu = ["bevy/webgpu"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+
+# winit will not compile on Linux without a display protocol (CI runs on Linux). X11 is loaded at
+# run time; the scene tests and the browser modules never open a window.
+[target.'cfg(target_os = "linux")'.dependencies]
+bevy = { version = "0.20", default-features = false, features = ["x11"] }
+
+[dev-dependencies]
+# Only for `examples/storyboard.rs` (PNG frames for review). Dev features stay out of the scene
+# modules that `cargo xtask build-scenes` builds.
+bevy = { version = "0.20", default-features = false, features = ["png"] }

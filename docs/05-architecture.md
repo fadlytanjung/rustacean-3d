@@ -25,8 +25,19 @@ flowchart LR
 | Cloud Storage bucket | Narration (Opus), caption timings, scene WASM, lesson manifests | GCP, public, immutable hashed names | — |
 | `xtask` | Build content: rustc checks, TTS (Kokoro via ort), caption alignment, upload | Builder's Mac and CI | Cloud Storage |
 
-JavaScript dependencies (constitution P11): CodeMirror 6 only. three.js is added only if ADR-003
-falls back.
+JavaScript dependencies (constitution P11): CodeMirror 6 only. ADR-003 accepted Bevy on
+2026-12-03, so three.js is not used.
+
+One-line JS bindings (constitution P11):
+
+| Binding | Where | Why Rust cannot do it |
+|---|---|---|
+| `import_module(url)`: `return import(url)` | `crates/app/src/spike.rs` | Dynamic `import()` is JavaScript syntax, not a function; it loads a scene module chosen at runtime |
+
+Scene modules during the spike (spec 001): `cargo xtask build-scenes` writes them to
+`public/scenes/<webgpu|webgl2>/` (ignored by git), cargo-leptos copies `public/` to the site root,
+and the `app` service serves them with Brotli. The `app` image builds them itself (T001-13). They move to the Cloud Storage bucket with the content
+pipeline (spec 003).
 
 ## 3. Critical flows
 
@@ -97,7 +108,9 @@ adapters in `server::adapters` (Firestore, HTTP runner, Playground runner, fakes
 
 ## 7. Regions, residency and environments
 One GCP project, one environment (production), one region for Cloud Run, Firestore and the bucket.
-Region: asia-southeast1 or asia-southeast2 (open, see `01` §9). Previews are Cloud Run revisions
+Project: the existing, shared `cloud-hack2skill` (builder's decision, 2026-12-03; ADR-005 amendment).
+Region: `asia-southeast1` (Singapore), decided by the builder on 2026-12-02. It is configuration
+(`REGION`, docs/16 §4), never a literal in code. Previews are Cloud Run revisions
 deployed with `--tag pr-N --no-traffic`.
 
 ## 8. Constitution check
@@ -126,7 +139,7 @@ deployed with `--tag pr-N --no-traffic`.
 | Rust idea | 3D metaphor |
 |---|---|
 | Value and owner | A crate (box) held by a named robot arm |
-| Move | The crate travels to a new arm; the old arm fades out |
+| Move | The crate travels to a new arm; the old arm fades to a grey ghost: it is still in scope but can no longer be used (`12` §7) |
 | Shared borrow `&T` | Glass beams to the crate; many allowed |
 | Mutable borrow `&mut T` | One solid beam; a second beam turns red and the compiler error appears |
 | Lifetime | A coloured floor zone; a reference cannot leave its zone |

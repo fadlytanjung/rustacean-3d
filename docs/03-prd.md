@@ -62,7 +62,7 @@ answer feedback.
 ## 6. Non-functional requirements
 | ID | Requirement | Priority | How measured |
 |---|---|---|---|
-| NFR-001 | First lesson interactive in under 3 s; 3D payload under 8 MB compressed per lesson | P0 | Lighthouse on a MacBook Air, broadband; CI size check |
+| NFR-001 | First lesson interactive in under 3 s; 3D payload under 8 MB compressed per lesson | P0 | Scripted cold-browser load on a MacBook Air, broadband: first scene frame drawn and Play enabled (`02` §Spikes); CI size check |
 | NFR-002 | 60 fps on Apple silicon; 2D fallback when WebGPU and WebGL2 are both missing | P0 | Manual check per scene |
 | NFR-003 | Usable without sound or 3D: captions, text walk-through, keyboard controls, reduced motion | P0 | Accessibility checklist per lesson |
 | NFR-004 | Learner code runs only in the isolated runner: no roles, no egress, 10 s, memory and output limits | P0 | Security tests in spec 005 |
@@ -89,5 +89,5 @@ answer feedback.
 
 ## 9. Open questions
 - Product name (placeholder: rustacean-3d).
-- GCP region: asia-southeast1 or asia-southeast2.
+- ~~GCP region~~ Decided 2026-12-02: `asia-southeast1` (Singapore), see `05` §7.
 - Reuse Brown University's mdbook-quiz question bank? Only if its licence clearly allows it.

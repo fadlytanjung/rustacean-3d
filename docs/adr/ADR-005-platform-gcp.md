@@ -19,5 +19,16 @@ Three Cloud Run services (`app`, `runner`, `stt`), Firestore, one public Cloud S
 - Good: estimated USD 5 to 15 a month at 1,000 users; cost cannot run away.
 - Bad: visitors over the cap see HTTP 429; no staging environment, so previews must be tagged revisions.
 
+## Amendment 2026-12-03: an existing, shared project
+The builder chose to deploy into the existing project `cloud-hack2skill` instead of creating a new
+one. It already hosts other apps. Consequences:
+- Our resources carry a `rustacean` prefix (`rustacean-app`, `rustacean-runner`, `rustacean-stt`,
+  Artifact Registry repo `rustacean`) and the label `app=rustacean-3d`.
+- Firestore uses a named database `rustacean-3d`; `(default)` belongs to another app.
+- Budget alerts must filter on the label, not the project, or they count other apps' costs (spec 009).
+- Anyone with access to the project can change our services; IAM is shared (docs/14, residual risk).
+- Moving to a dedicated project later means a new registry, database and services, plus a data
+  export; nothing in code names the project (it is `GCP_PROJECT`).
+
 ## How to revisit
 Revisit if the audience goal rises above 1,000 users.

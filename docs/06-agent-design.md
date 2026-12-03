@@ -3,6 +3,9 @@
 > The model-backed parts of the product: where a model is used, where code decides, every call's
 > contract, guardrails and evals. Rule: `.agents/rules/50-llm-features.md`.
 
+> **Status:** template. Filled by `/crew-llm` when a spec adds a model call. Candidates: narration
+> TTS (spec 002) and speech-to-text (spec 008). Spec 001 has no model calls.
+
 ## 1. Model / code boundary
 | Step | Needs | Done by | Why |
 |---|---|---|---|

@@ -1,0 +1,32 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+# cargo-leptos: builds `server` for the machine and `app` to WebAssembly (ADR-002).
+[[workspace.metadata.leptos]]
+name = "rustacean-3d"
+bin-package = "server"
+lib-package = "app"
+lib-features = ["hydrate"]
+# Copied to the site root; `cargo xtask build-scenes` writes the scene modules to public/scenes/.
+assets-dir = "public"
+site-addr = "127.0.0.1:3000"
+
+[workspace.lints.clippy]
+# docs/13 §4: no unwrap() or expect() outside tests and main start-up.
+unwrap_used = "warn"
+expect_used = "warn"
+
+# Size-first profile for the scene WebAssembly (NFR-001: 8 MB budget). Used by `cargo xtask build-scenes`.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+[profile.dev.package.brotli]
+opt-level = 3
