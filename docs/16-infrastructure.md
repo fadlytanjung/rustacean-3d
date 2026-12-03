@@ -18,9 +18,15 @@
     needs glibc 2.38 or newer, and Debian 12 has 2.36 (found in T001-05).
   - Cloud Run runs `linux/amd64`. On an Apple-silicon Mac, `docker build` makes an `arm64` image
     that is only good for local checks. The deployed image is built for `linux/amd64` on Cloud Build
-    by `scripts/deploy-app.sh` (machine `e2-standard-2` by default, the builder's cost choice;
-    override with `BUILD_MACHINE`). Cloud Build keeps no layer cache yet, so every deploy is a full
-    build (gap in docs/20).
+    by `scripts/deploy-app.sh` (machine `e2-highcpu-8` by default, override with `BUILD_MACHINE`).
+    Cloud Build keeps no layer cache yet, so every deploy is a full build (gap in docs/20).
+  - A build must finish within about an hour. Cloud Build's registry token expires then, and the
+    next registry call fails with `unauthorized: authentication failed`. On `e2-standard-2` the
+    image took 38 min before the scene modules (builds `e0f74e34`, `d946ce7e`) and about 80 min with
+    them; builds `3365dd3c` (80 min) and `b7aef5f9` (76 min) failed pulling the runtime base at the
+    end. So the default moved from `e2-standard-2` to `e2-highcpu-8` (builder's choice, 2026-12-03,
+    T001-13): about USD 0.016 a minute against USD 0.006, whose free minutes are shared with the
+    other apps on the billing account.
 - Always build `server` and the browser bundle together with `cargo leptos`. A plain `cargo build`
   gives a server whose HTML does not match the bundle: cargo-leptos sets `LEPTOS_OUTPUT_NAME` at
   compile time and, in dev builds, `--cfg erase_components`. Seen in T001-04: the page asked for
@@ -109,3 +115,4 @@ What exists in GCP, created by hand (T001-06). Read-only checks first, 2026-12-0
 | 429s on `app` | Cloud Run instance count at max | Expected under load; raise max only after a cost check |
 | Code runs fail with "runner paused" | Budget cutoff fired | Review billing; set `runner` ingress back to `all` |
 | Firestore cost rising | Firestore usage dashboard | Check per-user limits; look for a retry loop |
+| Cloud Build fails with `unauthorized: authentication failed` at a registry step | Build duration over about an hour (`gcloud builds describe`) | Use a faster `BUILD_MACHINE` or shorten the build (§2) |

@@ -23,7 +23,8 @@ _Last updated: 2026-12-03 — T001-12 spike page._
 - No automated layer check: imports are only checked in review (docs/13 §2).
 - Coverage floors in docs/15 are not enforced: no coverage tool in the check command yet.
 - No contract test: nothing checks the routes against `contracts/openapi.yaml`.
-- Cloud Build keeps no layer cache: every deploy rebuilds all dependencies (docs/16 §2).
+- Cloud Build keeps no layer cache: every deploy rebuilds all dependencies, and a build must finish
+  within about an hour (registry token), so deploys use `e2-highcpu-8` (docs/16 §2).
 - `bevy_winit` on Linux needs the `x11` or `wayland` feature; CI (T001-14) runs on Linux and must add one.
 - The check command never compiles the browser builds (`app` with `hydrate`, `scenes` for wasm32).
   Clippy on them was run by hand for T001-04, T001-10 and T001-12; CI (T001-14) should add them.

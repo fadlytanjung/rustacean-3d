@@ -4,12 +4,13 @@
 # Caps are set at both levels: `--max` for the whole service, `--max-instances` per revision.
 #
 # Usage: GCP_PROJECT=cloud-hack2skill REGION=asia-southeast1 scripts/deploy-app.sh
-# Optional: BUILD_MACHINE (Cloud Build machine type, default e2-standard-2: cheapest, slow).
+# Optional: BUILD_MACHINE (Cloud Build machine type, default e2-highcpu-8). The build must finish within
+# about an hour: Cloud Build's registry token expires then, and on e2-standard-2 it takes ~80 min (docs/16 §2).
 set -euo pipefail
 
 : "${GCP_PROJECT:?set GCP_PROJECT (docs/16 §4)}"
 : "${REGION:?set REGION (docs/16 §4)}"
-BUILD_MACHINE="${BUILD_MACHINE:-e2-standard-2}"
+BUILD_MACHINE="${BUILD_MACHINE:-e2-highcpu-8}"
 
 SERVICE=rustacean-app
 cd "$(git rev-parse --show-toplevel)"
