@@ -78,7 +78,17 @@
     hydrates. Scene `.wasm` served as `application/wasm` with `content-encoding: br`.
   - Found and fixed: `wasm-bindgen-cli-support` omits the default `.wasm` path unless told not to
     (`omit_default_module_path(false)` in xtask); without it `init()` failed.
-- [ ] **T001-13** Measure cold load and fps on the MacBook Air (WebGPU and WebGL2); record in `docs/02` §Spikes; update ADR-003. (AC-001-7, AC-001-8)
+- [x] **T001-13** Measure cold load and fps on the MacBook Air (WebGPU and WebGL2); record in `docs/02` §Spikes. (AC-001-7)
+  - Change (2026-12-03): the ADR-003 decision moved to T001-17, after the visual pass (builder's decision).
+  - Evidence (2026-12-03): live revision `rustacean-app-00003-ldc` (image `5fbced0`), Chrome 158, a new
+    browser per run. Time to interactive (first drawn frame, Play enabled), median of 5: WebGPU 1,089 ms,
+    WebGL2 926 ms, worst 1,251 ms; 60 fps idle and playing, also in a window at pixel ratio 2. Over 3 s only
+    when throttled to 10 Mbit/s. Cold start after 20 min idle (new instance in the logs): HTML 436 ms, TTI 1,534 ms. Throwaway Playwright script; full table in `docs/02` §Spikes.
+  - Found: the first two deploys of `bd3d652` failed after the one-hour registry token expired; deploys now
+    build on `e2-highcpu-8` (43 min; docs/16 §2). The app bundle is served uncompressed (gap in docs/20).
+- [ ] **T001-15** Art direction for scenes in `docs/12` §7 (soft studio toy) and the `scene-design` skill pinned to Bevy 0.20.1. (AC-001-10)
+- [ ] **T001-16** **TDD** Ownership scene rebuilt to the art direction: arms hand the crate over (anticipation, arc, overshoot, settle), `s1` becomes a grey ghost, light rig, HDR, bloom, fog, anti-aliasing; motion curves tested with injected time; AC-001-5 tests stay green. (AC-001-5, AC-001-10)
+- [ ] **T001-17** Re-measure on the deployed page (size, load time, fps, both renderers; the deploy needs the builder's go), screenshots for the builder, record in `docs/02` §Spikes; builder sets ADR-003. (AC-001-6, AC-001-7, AC-001-8, AC-001-10)
 
 ## Slice 4 — CI
 

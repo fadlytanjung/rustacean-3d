@@ -51,8 +51,57 @@ profile `wasm-release` (`opt-level = "z"`, fat LTO, 1 codegen unit, `panic = "ab
 With the `play()` export for the page (T001-12), same day: WebGL2 2,808,834 B, WebGPU 2,328,803 B after
 Brotli (`cargo xtask size-check`: 35.1 % and 29.1 % of the budget).
 
+### Bevy ownership scene load time and frame rate (spec 001, T001-13), measured 2026-12-03
+Live `rustacean-app` revision `rustacean-app-00003-ldc` (image `5fbced0`, `asia-southeast1`), opened
+from the builder's MacBook Air (Apple M4, built-in Retina display) over the builder's broadband: TCP
+connect about 10 ms to Google's edge, the 2.8 MB WebGL2 module downloaded at 140–170 Mbit/s (curl).
+Chrome 158.0.8127.107 driven by a Playwright script. WebGPU adapter `apple metal-3`; WebGL2 renderer
+`ANGLE Metal Renderer: Apple M4`, forced by hiding `navigator.gpu`. Every run starts a new browser with
+an empty profile (no HTTP cache, no shader cache); the server is warm unless stated.
+
+- **Ready**: the page says "Scene ready" and Play is enabled.
+- **Time to interactive (TTI)**: the first canvas screenshot after Ready that shows the scene, counted
+  from navigation start. Screenshots come about every 0.2 s, so TTI is an upper bound.
+- **fps**: `requestAnimationFrame` callbacks per second over 3 s idle and 1.5 s while the move plays;
+  **worst frame** is the longest gap between two callbacks.
+- **Throttled**: Chrome DevTools network emulation, 40 ms added latency.
+
+| Runs | Renderer | n | Ready, median | TTI, median (worst) | fps idle / playing | Worst frame |
+|---|---|---|---|---|---|---|
+| Unthrottled, headless | WebGPU | 5 | 763 ms | 1,089 ms (1,251) | 60 / 60 | 16.8 ms |
+| Unthrottled, headless | WebGL2 | 5 | 607 ms | 926 ms (992) | 60 / 60 | 16.8 ms |
+| Unthrottled, window, pixel ratio 1 | WebGPU | 1 | 619 ms | 966 ms | 60 / 60 | 17.8 ms |
+| Unthrottled, window, pixel ratio 1 | WebGL2 | 1 | 749 ms | 1,096 ms | 60 / 60 | 17.6 ms |
+| Unthrottled, window, pixel ratio 2 (canvas 1920 × 1080) | WebGPU | 1 | 370 ms | 817 ms | 60 / 60 | 17.7 ms |
+| Unthrottled, window, pixel ratio 2 (canvas 1920 × 1080) | WebGL2 | 1 | 410 ms | 1,190 ms | 60 / 60 | 17.7 ms |
+| 25 Mbit/s | WebGPU | 3 | 1,272 ms | 1,639 ms (1,843) | 60 / 60 | 16.8 ms |
+| 25 Mbit/s | WebGL2 | 3 | 1,445 ms | 1,766 ms (1,941) | 60 / 60 | 16.8 ms |
+| 10 Mbit/s | WebGPU | 3 | 2,889 ms | 3,238 ms (3,460) | 60 / 60 | 16.8 ms |
+| 10 Mbit/s | WebGL2 | 3 | 3,161 ms | 3,480 ms (3,559) | 60 / 60 | 16.8 ms |
+
+Transfers on an unthrottled run: the HTML arrives in 70–90 ms; the app bundle
+`/pkg/rustacean-3d.wasm` is 450,429 B, sent **uncompressed**, in about 260 ms; the scene module is
+2,327,275 B (WebGPU) or 2,801,448 B (WebGL2) with Brotli, in 110–140 ms.
+
+Cloud Run cold start (spec edge case): after 20 minutes with no requests, one WebGPU run at
+06:47:54 UTC. The logs show "Starting new instance" for that request and the server's "listening"
+line 0.24 s later; Cloud Run recorded 214 ms for the request. In the browser the HTML took 436 ms
+(70–90 ms warm) and TTI was 1,534 ms (1,089 ms warm median), still under 3 s.
+
+Findings:
+1. On the builder's broadband the scene is interactive in 0.7–1.3 s and holds 60 fps, idle and
+   playing, on both renderers, at pixel ratio 1 and 2. AC-001-7 passes.
+2. The download decides the time. At 25 Mbit/s TTI stays under 2 s; at 10 Mbit/s it passes 3 s
+   (3.2–3.6 s), because about 3.3 MB must arrive first.
+3. The app bundle is not compressed: 450 KB, up from 117 KB before the router and spike page
+   (T001-12). cargo-leptos has a `--precompress` flag that writes gzip and Brotli copies for release
+   builds, which `leptos_axum` already serves; not done yet (gap in docs/20).
+4. Lighthouse is not used for this number. Lighthouse 10 removed TTI from its score
+   ([What's new in Lighthouse 10](https://developer.chrome.com/blog/lighthouse-10-0)), and its TTI
+   measures a quiet main thread, not when a canvas scene draws. NFR-001's check is the script above.
+
 | Question | Why it needs a prototype | Time box | Owner | Outcome |
 |---|---|---|---|---|
-| Can one Bevy ownership scene ship under 8 MB compressed and be interactive in under 3 s on a MacBook Air? | Bundle size depends on features used, wasm-opt and Brotli; only a build tells | 1 week | Fadly | Size: yes (below). Load time and fps: pending (T001-13) |
+| Can one Bevy ownership scene ship under 8 MB compressed and be interactive in under 3 s on a MacBook Air? | Bundle size depends on features used, wasm-opt and Brotli; only a build tells | 1 week | Fadly | Size: yes, 2.3–2.8 MB (above). Load time and fps: yes, interactive in 0.7–1.3 s at 60 fps (above). Visual quality: pending (T001-15 to T001-17), then ADR-003 |
 | Is Kokoro narration quality good enough? | Subjective; needs 3 sample lessons | 2 days | Fadly | Pending (spec 002) |
 | whisper base model accuracy on Rust terms and cold start on Cloud Run | Depends on model size and CPU | 2 days | Fadly | Pending (M2) |

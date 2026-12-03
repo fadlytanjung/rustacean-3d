@@ -29,12 +29,15 @@ Run. Then the spike, which is the biggest risk in the project.
 | 10 | Spike page mounts the canvas from Leptos: router with `/` and `/spike/ownership`; after hydration, Rust picks the renderer, imports the scene module through the one-line `import_module` binding (constitution P11, amended) and wires Play to the module's exported `play()` | `crates/app/src/lib.rs`, `crates/app/src/spike.rs`, `crates/scenes/src/web.rs`, `public/scenes/` (generated) | 2, 9 |
 | 11 | Size check reports bytes and fails over budget | `xtask` `size-check` | 9 |
 | 12 | Image builds the scene modules (`build-scenes`, then `size-check`, before `cargo leptos build`) so the deployed spike page can be measured; `check-app.sh` checks both modules are served (builder's choice, 2026-12-03) | `Dockerfile`, `.dockerignore`, `scripts/check-app.sh` | 10, 11 |
-**Done when:** AC-001-5 to AC-001-8 recorded.
+| 13 | Art direction for every scene, style "soft studio toy" (builder's choice, 2026-12-03): palette, materials, light rig, camera, post-processing, motion rules named after Bevy's easing curves, what works on WebGL2, size cost per feature; a project skill `scene-design` pinned to Bevy 0.20.1 that applies it | `docs/12-design-system.md` §7, `.agents/skills/scene-design/`, `.claude/skills/scene-design/` | 12 |
+| 14 | Ownership scene rebuilt to the art direction: arms built from primitives that hand the crate over, `s1` left as a grey ghost, light rig, HDR, bloom, fog, anti-aliasing; motion curves are pure functions tested with injected time | `crates/scenes/src/ownership.rs`, `crates/scenes/Cargo.toml` | 13 |
+| 15 | Re-measure on the deployed page (size, load time, fps, both renderers), screenshots for the builder, ADR-003 decided | `docs/02-research.md`, `docs/adr/ADR-003-3d-engine.md` | 14 |
+**Done when:** AC-001-5 to AC-001-8 and AC-001-10 recorded.
 
 ## Slice 4 — CI (proves: gates)
 | # | Change | File(s) | Depends on |
 |---|---|---|---|
-| 12 | GitHub Actions: fmt, clippy, nextest, size check | `.github/workflows/ci.yml` | slices 1, 3 |
+| 16 | GitHub Actions: fmt, clippy, nextest, size check | `.github/workflows/ci.yml` | slices 1, 3 |
 **Done when:** AC-001-9 passes on a pull request.
 
 ## Contract and data changes
@@ -47,7 +50,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | axum | 0.8 | HTTP server |
 | tokio | 1 | Async runtime |
 | tower (dev only, feature `util`) | 0.5 | Route tests call the router with `oneshot`, no socket |
-| bevy | 0.20 (0.20.1 locked), `default-features = false`, features as in slice 3 row 7 | Spike (ADR-003) |
+| bevy | 0.20 (0.20.1 locked), `default-features = false`, features as in slice 3 row 7; row 14 may add `bevy_post_process` (bloom), `bevy_anti_alias` and `tonemapping_luts`, each kept only if its measured size cost is recorded in `docs/12` §7 | Spike (ADR-003) |
 | wasm-bindgen | 0.2 (cargo-leptos uses the version in `Cargo.lock`) | WASM glue |
 | tracing, tracing-subscriber (feature `env-filter`) | 0.1, 0.3 | Logs to stdout, level from `RUST_LOG` |
 | tower-http (feature `trace`) | 0.6 | One log line per request (`TraceLayer`) |
@@ -72,3 +75,4 @@ Run. Then the spike, which is the biggest risk in the project.
 ## Risks and open questions
 - ~~Region~~ Decided 2026-12-02: `asia-southeast1` (docs/05 §7).
 - Bevy minimal feature set may need tuning to hit the size budget.
+- Visual pass (rows 13 to 15): effects that need compute shaders (SSAO, atmosphere, auto exposure) do not run on WebGL2, so the style must look right without them.

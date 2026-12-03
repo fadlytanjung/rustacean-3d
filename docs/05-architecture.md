@@ -139,7 +139,7 @@ deployed with `--tag pr-N --no-traffic`.
 | Rust idea | 3D metaphor |
 |---|---|
 | Value and owner | A crate (box) held by a named robot arm |
-| Move | The crate travels to a new arm; the old arm fades out |
+| Move | The crate travels to a new arm; the old arm fades to a grey ghost: it is still in scope but can no longer be used (`12` §7) |
 | Shared borrow `&T` | Glass beams to the crate; many allowed |
 | Mutable borrow `&mut T` | One solid beam; a second beam turns red and the compiler error appears |
 | Lifetime | A coloured floor zone; a reference cannot leave its zone |
