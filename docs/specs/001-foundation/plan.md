@@ -50,7 +50,7 @@ Run. Then the spike, which is the biggest risk in the project.
 | axum | 0.8 | HTTP server |
 | tokio | 1 | Async runtime |
 | tower (dev only, feature `util`) | 0.5 | Route tests call the router with `oneshot`, no socket |
-| bevy | 0.20 (0.20.1 locked), `default-features = false`, features as in slice 3 row 7; row 14 may add `bevy_post_process` (bloom), `bevy_anti_alias` and `tonemapping_luts`, each kept only if its measured size cost is recorded in `docs/12` §7 | Spike (ADR-003) |
+| bevy | 0.20 (0.20.1 locked), `default-features = false`, features as in slice 3 row 7; row 14 added `bevy_curve` (easing curves) and `bevy_post_process` (bloom), size cost recorded in `docs/12` §7.9; `bevy_anti_alias` and `tonemapping_luts` not added. Dev only: feature `png` for the storyboard example (`examples/storyboard.rs` saves review frames); it never reaches the scene modules | Spike (ADR-003) |
 | wasm-bindgen | 0.2 (cargo-leptos uses the version in `Cargo.lock`) | WASM glue |
 | tracing, tracing-subscriber (feature `env-filter`) | 0.1, 0.3 | Logs to stdout, level from `RUST_LOG` |
 | tower-http (feature `trace`) | 0.6 | One log line per request (`TraceLayer`) |

@@ -21,7 +21,7 @@ pub fn OwnershipSpike() -> impl IntoView {
         <ul>
             <li>"s1: the blue arm, left"</li>
             <li>"s2: the green arm, right"</li>
-            <li>"The value: the orange crate"</li>
+            <li>"The value: the orange crate; its straps take its owner's colour"</li>
         </ul>
         <p>
             <button id="play" disabled=move || !ready.get() on:click=move |_| play()>
@@ -32,7 +32,7 @@ pub fn OwnershipSpike() -> impl IntoView {
         <p id="scene-status" aria-live="polite">{status}</p>
         <p>
             "The string's owner is s1. " <code>"let s2 = s1;"</code>
-            " moves it to s2: the crate travels to the green arm, and the blue arm fades out because s1 can no longer be used."
+            " moves it to s2: the crate jumps to the green arm, and the blue arm turns grey because s1 still exists but can no longer be used."
         </p>
     }
 }

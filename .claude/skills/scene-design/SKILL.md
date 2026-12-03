@@ -25,7 +25,8 @@ Write the still frame (poster and reduced-motion view) that explains the idea on
 - Shapes from primitives: `Capsule3d`, `Sphere`, `Cylinder`, `Cuboid`, `Torus`, `Cone`,
   `ConicalFrustum`, `Extrusion`. Parent the parts of one object under one entity so it moves as one.
 - Materials: the recipes in §7.4 (`StandardMaterial` fields `base_color`, `metallic`,
-  `perceptual_roughness`, `clearcoat`, `clearcoat_perceptual_roughness`, `emissive`, `alpha_mode`).
+  `perceptual_roughness`, `clearcoat`, `clearcoat_perceptual_roughness`, `emissive`). Everything is
+  opaque, the ghost too: see-through parts show the joints inside each other.
 - Owners take palette colours in order (§7.2) plus a shape badge; one glowing object only.
 - Camera (§7.6, §7.7), Bevy 0.20.1 names checked in the crate source:
 
@@ -45,7 +46,12 @@ commands.insert_resource(ClearColor(BACKDROP));
 ```
 
 - Lights (§7.5): key `DirectionalLight { shadow_maps_enabled: true, .. }` with a
-  `CascadeShadowConfigBuilder` sized for the table; rim `DirectionalLight` without shadows.
+  `CascadeShadowConfigBuilder` sized for the table; rim `DirectionalLight` without shadows. Start from
+  the §7.5 values: with Bevy's default exposure (EV100 9.7) a few thousand lux already turns light
+  colours white. Emissive light ignores exposure, so the value's glow is set on its own.
+- Exactly one `DirectionalLight` (the key): WebGL2 draws only one and drops the others, not by spawn
+  order, so a second one can replace the key and every shadow goes. Other lights are `PointLight`s, far enough
+  away that the floor shows no bright patch under them.
 
 ## 4. Motion
 - Every motion is a pure `fn(elapsed_secs) -> value` next to the scene, built from
@@ -63,7 +69,10 @@ commands.insert_resource(ClearColor(BACKDROP));
 - Name tests after the AC they prove.
 
 ## 6. Check before calling it done
-1. `cargo run -p scenes`: native window, no warnings.
+1. `cargo run -p scenes`: native window, no warnings. Then
+   `cargo run -p scenes --example storyboard -- <dir>` saves the poster and one PNG per beat
+   (`crates/scenes/examples/storyboard.rs`, beat times in `BEATS`); look at every frame against §7
+   (framing in the middle 70 %, one glowing object, no horizon) before going to the browser.
 2. `cargo xtask build-scenes && cargo xtask size-check`: both renderers under 8 MB. A new Bevy
    feature needs its size cost written in §7.9 (sizes before and after, both renderers).
 3. The page on both renderers (`/spike/ownership`, WebGL2 forced by hiding `navigator.gpu`):
@@ -75,5 +84,7 @@ commands.insert_resource(ClearColor(BACKDROP));
 ## Don't
 - Use an effect that WebGPU draws and WebGL2 does not (SSAO, atmosphere, auto exposure).
 - Put words in the 3D scene, move two things at once, move the camera fast.
+- Make anything see-through, the ghost included.
+- Judge WebGL2 from the native window or WebGPU: shadows and lighting can differ; look at it.
 - Add a Bevy feature, a glTF model or a texture without its size cost in §7.9.
 - Trust a Bevy API from memory or an older Bevy version: check `~/.cargo/registry/src/*/bevy_*-0.20.1/`.

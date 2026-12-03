@@ -93,7 +93,22 @@
     SSAO, atmosphere and auto exposure need storage textures or compute, so they are not used;
     `KhronosPbrNeutral` tonemapping needs no lookup tables. Skill in `.agents/skills/scene-design/` with an
     identical copy in `.claude/skills/scene-design/`. Docs only: the look is proven by T001-16 and T001-17.
-- [ ] **T001-16** **TDD** Ownership scene rebuilt to the art direction: arms hand the crate over (anticipation, arc, overshoot, settle), `s1` becomes a grey ghost, light rig, HDR, bloom, fog, anti-aliasing; motion curves tested with injected time; AC-001-5 tests stay green. (AC-001-5, AC-001-10)
+- [x] **T001-16** **TDD** Ownership scene rebuilt to the art direction: arms hand the crate over (anticipation, arc, overshoot, settle), `s1` becomes a grey ghost, light rig, HDR, bloom, fog, anti-aliasing; motion curves tested with injected time; AC-001-5 tests stay green. (AC-001-5, AC-001-10)
+  - Change: the whole timeline is one pure function, `pose_at(elapsed)`, in beats (reach, crouch,
+    arc, land, take, release); 20 tests in `scenes::ownership::tests`, AC-001-5 and AC-001-10 by name.
+    Robot arms with a bent elbow and a level palm; the crate's straps take the owner's colour; the
+    ghost is opaque light grey (see-through showed the joints inside each other). Light values tuned
+    from rendered frames: the first values turned every colour pastel. `examples/storyboard.rs` saves
+    the poster and one PNG per beat for review. `docs/12` §7 holds the final values.
+  - Found in the browser check: WebGL2 draws one directional light and dropped the key (no shadows, a
+    dark floor). The rim is now a point light; `scene_has_one_directional_light_for_webgl2` guards it.
+  - Evidence (2026-12-03, builder's Mac, Chrome 158, local `cargo leptos serve`): `cargo xtask
+    build-scenes` WebGL2 2,880,364 B, WebGPU 2,407,443 B Brotli (was 2,808,834 and 2,328,803; size check
+    36.0 % and 30.1 % of the budget). Poster, flight, take and end screenshots on WebGPU and WebGL2 look
+    the same; contrast in the poster on both: blue 6.32, green 5.08, value body 1.97 (straps carry its
+    edge). 60 fps playing on both at pixel ratio 2, worst frame 17.7 ms, three plays each; no console
+    errors or warnings. Clippy clean for `scenes` on wasm32 (`webgl2`, `webgpu`) and `app` with
+    `hydrate`. The builder's approval of the screenshots (AC-001-10) is part of T001-17.
 - [ ] **T001-17** Re-measure on the deployed page (size, load time, fps, both renderers; the deploy needs the builder's go), screenshots for the builder, record in `docs/02` §Spikes; builder sets ADR-003. (AC-001-6, AC-001-7, AC-001-8, AC-001-10)
 
 ## Slice 4 — CI

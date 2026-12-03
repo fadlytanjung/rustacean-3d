@@ -8,7 +8,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-bevy = { version = "0.20", default-features = false, features = ["std", "async_executor", "multi_threaded", "bevy_log", "bevy_asset", "bevy_window", "bevy_winit", "bevy_render", "bevy_core_pipeline", "bevy_pbr", "bevy_mesh", "bevy_camera", "bevy_light", "bevy_color"] }
+bevy = { version = "0.20", default-features = false, features = ["std", "async_executor", "multi_threaded", "bevy_log", "bevy_asset", "bevy_window", "bevy_winit", "bevy_render", "bevy_core_pipeline", "bevy_pbr", "bevy_mesh", "bevy_camera", "bevy_light", "bevy_color", "bevy_curve", "bevy_post_process"] }
 
 [features]
 # Browser renderer. Bevy cannot have both in one build (webgpu overrides webgl2), so
@@ -18,3 +18,8 @@ webgpu = ["bevy/webgpu"]
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"
+
+[dev-dependencies]
+# Only for `examples/storyboard.rs` (PNG frames for review). Dev features stay out of the scene
+# modules that `cargo xtask build-scenes` builds.
+bevy = { version = "0.20", default-features = false, features = ["png"] }
