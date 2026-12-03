@@ -31,8 +31,8 @@ a coverage tool in the check command, which needs a plan note first (gap in docs
 | Gate | Command | Status |
 |---|---|---|
 | Format, lint, tests | the check command above | Built (T001-01, T001-02) |
-| WASM size budget (under 8,000,000 B after wasm-opt and Brotli, NFR-001) | `cargo xtask build-scenes && cargo xtask size-check` | Built (T001-11); runs in CI from T001-14 |
-| CI runs every gate on each pull request | `.github/workflows/ci.yml` | Specified (T001-14) |
+| WASM size budget (under 8,000,000 B after wasm-opt and Brotli, NFR-001) | `cargo xtask build-scenes && cargo xtask size-check` | Built (T001-11); in CI job `wasm` (T001-14) |
+| CI runs every gate on each pull request | `.github/workflows/ci.yml`: job `check` (the check command) and job `wasm` (browser clippy, `build-scenes`, `size-check`), docs/16 §3 | In progress (T001-14): written and checked locally, waits for its first pull-request run |
 
 ## 3. Ground truth and fixtures
 - Synthetic data only, marked as such (constitution, `.agents/rules/40-security-and-data.md`).

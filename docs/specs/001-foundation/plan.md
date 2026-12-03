@@ -37,7 +37,7 @@ Run. Then the spike, which is the biggest risk in the project.
 ## Slice 4 — CI (proves: gates)
 | # | Change | File(s) | Depends on |
 |---|---|---|---|
-| 16 | GitHub Actions: fmt, clippy, nextest, size check | `.github/workflows/ci.yml` | slices 1, 3 |
+| 16 | GitHub Actions: fmt, clippy, nextest, size check; also clippy for the browser builds; Bevy's `x11` feature on Linux so `winit` compiles there | `.github/workflows/ci.yml`, `crates/scenes/Cargo.toml` | slices 1, 3 |
 **Done when:** AC-001-9 passes on a pull request.
 
 ## Contract and data changes
@@ -62,6 +62,8 @@ Run. Then the spike, which is the biggest risk in the project.
 | xtask: wasm-opt | 0.133 (builds binaryen from C++, about 1.5 min the first time) | `-Oz` without installing binaryen |
 | Build tools in the image: cargo-chef, cargo-leptos | 0.1.78, 0.3.13 (pinned in `Dockerfile`) | Dependency caching; the Leptos build |
 | Base images: `rust:1.100.1-trixie`, `gcr.io/distroless/cc-debian13:nonroot` | pinned tags | Build stage; runtime with no shell, not root |
+| bevy feature `x11`, Linux only (adds `x11-dl`, `x11rb`, `x11rb-protocol`, `gethostname`, `as-raw-xcb-connection`) | with bevy 0.20.1 | `winit` does not compile on Linux without a display protocol; CI runs on Linux. X11 is loaded at run time, so no system packages are needed |
+| CI actions: `actions/checkout`, `Swatinem/rust-cache`, `taiki-e/install-action` (installs `cargo-nextest` 0.9.152) | v7.0.1, v2.9.3, v2.90.12, pinned by commit in `ci.yml` | Checkout, build cache, test runner without building it |
 
 ## Constitution check
 | Principle | ✔ / conflict and how resolved |

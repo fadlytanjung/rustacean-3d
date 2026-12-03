@@ -119,6 +119,11 @@
 ## Slice 4 — CI
 
 - [ ] **T001-14** `.github/workflows/ci.yml`: fmt, clippy `-D warnings`, nextest, size check. (AC-001-9)
+  - Progress (2026-12-03): workflow written, jobs `check` and `wasm` (docs/16 §3). `cargo clippy` for
+    `x86_64-unknown-linux-gnu` first failed in `winit` ("The platform you're compiling for is not
+    supported by winit"); with Bevy's `x11` feature on Linux the workspace passes (all but `xtask`,
+    whose `wasm-opt` builds C++ for the target, so it cannot be cross-checked from the Mac). Every
+    other command passes on the Mac. Not ticked: AC-001-9 needs a run on a pull request.
 
 ## Close
 

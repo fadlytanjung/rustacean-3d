@@ -1,0 +1,66 @@
+# CI gates (spec 001, T001-14, AC-001-9; docs/16 §3). Runs on every pull request and on main.
+# Job `check` is the project's check command (AGENTS.md); job `wasm` adds what the check command
+# never compiles: the browser builds and the scene size budget (NFR-001).
+# Third-party actions are pinned to a commit, with the tag in a comment; bump them on purpose.
+# No secrets: the token is read-only and nothing here calls an external service.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run it replaces (cost cap, constitution P9).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # Keep the target directory within the runner's disk: no incremental files, line tables only.
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+
+jobs:
+  check:
+    name: fmt, clippy, tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs the toolchain, components and targets pinned in rust-toolchain.toml.
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        with:
+          tool: cargo-nextest@0.9.152
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo nextest run --workspace
+
+  wasm:
+    name: browser builds and size budget
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: clippy, app (hydrate, wasm32)
+        run: cargo clippy -p app --features hydrate --target wasm32-unknown-unknown -- -D warnings
+      - name: clippy, scenes (WebGL2, wasm32)
+        run: cargo clippy -p scenes --features webgl2 --target wasm32-unknown-unknown -- -D warnings
+      - name: clippy, scenes (WebGPU, wasm32)
+        run: cargo clippy -p scenes --features webgpu --target wasm32-unknown-unknown -- -D warnings
+      - name: build the scene modules (wasm-opt -Oz, Brotli)
+        run: cargo xtask build-scenes
+      - name: size budget, 8,000,000 B per module (AC-001-6)
+        run: cargo xtask size-check

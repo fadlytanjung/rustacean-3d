@@ -19,6 +19,11 @@ webgpu = ["bevy/webgpu"]
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"
 
+# winit will not compile on Linux without a display protocol (CI runs on Linux). X11 is loaded at
+# run time; the scene tests and the browser modules never open a window.
+[target.'cfg(target_os = "linux")'.dependencies]
+bevy = { version = "0.20", default-features = false, features = ["x11"] }
+
 [dev-dependencies]
 # Only for `examples/storyboard.rs` (PNG frames for review). Dev features stay out of the scene
 # modules that `cargo xtask build-scenes` builds.

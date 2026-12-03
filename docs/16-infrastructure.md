@@ -42,7 +42,18 @@
 
 ## 3. Pipeline
 GitHub Actions with Workload Identity Federation (no JSON keys):
-1. `cargo fmt --check`, `clippy -D warnings`, `nextest`, WASM size check.
+1. Gates, `.github/workflows/ci.yml` (T001-14), on every pull request, on pushes to `main` and by
+   hand. Two jobs in parallel on `ubuntu-24.04`, each capped at 60 minutes:
+   - `check`: the check command as written in AGENTS.md (`cargo fmt --all --check`, clippy
+     `-D warnings` on all targets, `cargo nextest run --workspace`).
+   - `wasm`: clippy for the browser builds the check command never compiles (`app` with `hydrate`,
+     `scenes` with `webgl2` and with `webgpu`, all `wasm32-unknown-unknown`), then
+     `cargo xtask build-scenes` and `cargo xtask size-check`.
+   The toolchain comes from `rust-toolchain.toml` (`rustup toolchain install`). Third-party actions
+   are pinned to a commit: `actions/checkout` v7.0.1, `Swatinem/rust-cache` v2.9.3 (caches `~/.cargo`
+   and `target/`), `taiki-e/install-action` v2.90.12 (installs `cargo-nextest` 0.9.152). The token is
+   read-only and the jobs use no secrets. Linux needs Bevy's `x11` feature for `winit` to compile;
+   `crates/scenes/Cargo.toml` adds it for Linux only.
 2. `xtask build-content --check` (rustc claims).
 3. Build and push images to Artifact Registry (keep last 5).
 4. Pull request: deploy tagged revision `--tag pr-N --no-traffic`.
@@ -100,6 +111,9 @@ immutable and hashed, so old revisions keep working.
 4. At USD 30, the budget's Pub/Sub topic triggers a small function that sets `runner` and `stt`
    ingress to `internal`. Lessons and quizzes keep working.
 5. Estimated monthly cost at 1,000 users: about USD 5 to 15 (see the SDD cost table).
+6. CI minutes: each job stops after 60 minutes, and a new push cancels the run it replaces
+   (`concurrency` in `ci.yml`). GitHub-hosted runners are free for public repositories; private ones
+   draw on the account's included minutes.
 
 ## 8. Setup record
 What exists in GCP, created by hand (T001-06). Read-only checks first, 2026-12-03.
