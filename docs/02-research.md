@@ -101,7 +101,7 @@ Findings:
    measures a quiet main thread, not when a canvas scene draws. NFR-001's check is the script above.
 
 ### Rebuilt ownership scene, re-measured locally (spec 001, T001-17), measured 2026-12-03
-The scene rebuilt to the art direction (`12` §7, T001-16, commit `dd8c387`), served on the builder's
+The scene rebuilt to the art direction (`12` §7, T001-16, commit `ecd09a4`), served on the builder's
 Mac by a release build (`cargo leptos serve --release`), not deployed (`16` §5). Same script, browser
 and definitions as T001-13 above, except that "playing" now counts frames over the 3 s move.
 Chrome DevTools network emulation adds 40 ms latency at every speed; 150 Mbit/s stands in for the

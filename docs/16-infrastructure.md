@@ -127,6 +127,11 @@ What exists in GCP, created by hand (T001-06). Read-only checks first, 2026-12-0
 | Name checks | No Cloud Run service or repo named `app`, `rustacean*` existed; Firestore `(default)` is in use by another app | `gcloud run services list`, `gcloud firestore databases list` |
 | Budget | Not created; label-filtered budget is spec 009 | — |
 | Cloud Run service | `rustacean-app`, `asia-southeast1`, public, label `app=rustacean-3d`; caps as §5 at service and revision level | `scripts/deploy-app.sh` (T001-07, 2026-12-03); `scripts/check-app.sh` reads it back |
+| GitHub repository | Public, `fadlytanjung/rustacean-3d` (builder's choice, 2026-12-03); CI as §3 | Before the first push the history was rewritten so commits carry the builder's GitHub noreply address instead of a personal email |
+
+Image tags are the short commit hash at build time. The images built before that rewrite keep their
+tags, which no longer match a commit: `app:63d8412` is now commit `867d85e`, `app:2f2ae9a` is
+`a749d0f`, `bd3d652` is `be2aeb3`, `5fbced0` is `402cef2`.
 
 ## 9. Runbook
 | Symptom | Check | Action |
